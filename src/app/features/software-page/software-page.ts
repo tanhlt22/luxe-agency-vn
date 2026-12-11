@@ -66,7 +66,7 @@ interface VideoGuide {
   embedUrl: string;
 }
 
-const DEFAULT_SOFTWARE_VERSION = 'v1.0.87';
+const DEFAULT_SOFTWARE_VERSION = 'v1.0.88';
 const DEFAULT_RELEASE_DATE = '12/12/2026';
 
 type EditionKey = 'event' | 'booth';
@@ -113,8 +113,8 @@ const EDITION_CONFIGS: EditionConfig[] = [
       'AI làm đẹp, bộ lọc 3D LUT, ảnh thẻ',
     ],
     fallback: {
-      size: '910.2 MB',
-      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-booth-v1.0.82/PicaPhotobox-Booth-Setup-v1.0.82.exe',
+      size: '911.5 MB',
+      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-booth-v1.0.88/PicaPhotobox-Booth-Setup-v1.0.88.exe',
     },
   },
 ];
@@ -394,10 +394,23 @@ export class SoftwarePage implements OnInit {
 
   releaseUpdates: ReleaseUpdate[] = [
     {
-      version: 'v1.0.82',
-      releaseDate: '24/11/2026',
+      version: 'v1.0.88',
+      releaseDate: '12/12/2026',
       isLatest: true,
       tagText: 'Bản mới nhất',
+      summary: 'Phát hành bản Quán (Booth) v1.0.88 với giao diện Vintage hoàn toàn mới, đồng bộ luồng chụp & chỉnh sửa ảnh tối ưu cho màn hình cảm ứng (Event đồng bộ v1.0.87).',
+      downloadSize: 'Booth 911.5 MB • Event 988.7 MB (v1.0.87)',
+      changes: [
+        { category: 'new', label: 'Giao diện Booth Vintage', text: 'Thiết kế đồng bộ từ màn hình chào, chọn khung, Live View đếm ngược LED kích thước lớn tới màn hình TV chia sẻ ảnh QR.' },
+        { category: 'improved', label: 'Màn hình Xem lại & Chỉnh sửa', text: 'Thanh kéo zoom đặt giữa +/- theo đúng chiều dọc/ngang, lưới bộ lọc gọn sắc nét, tự động thu về toàn khung khi chọn đủ ảnh và hỗ trợ phóng/kéo từng ô ảnh mượt mà.' },
+        { category: 'improved', label: 'Bộ cài đặt Booth v1.0.88', text: 'Phát hành chính thức bộ cài PicaPhotobox-Booth-Setup-v1.0.88.exe và gói cập nhật OTA trực tuyến.' }
+      ]
+    },
+    {
+      version: 'v1.0.82',
+      releaseDate: '24/11/2026',
+      isLatest: false,
+      tagText: 'Bản trước',
       summary: 'Nâng cấp lớn về công nghệ làm đẹp da giữ nguyên kết cấu vân da tự nhiên (FaceFineField) và viền môi chuẩn nét (FaceLipMask); tối ưu hiển thị màn hình xem lại sắc nét; bổ sung tính năng xem lại phiên chụp trong menu Cài đặt phòng chụp (Bản Booth); phát hành chính thức 2 phiên bản độc lập Event & Booth.',
       downloadSize: 'Event 910.3 MB • Booth 910.2 MB',
       changes: [
