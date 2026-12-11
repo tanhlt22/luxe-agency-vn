@@ -66,8 +66,8 @@ interface VideoGuide {
   embedUrl: string;
 }
 
-const DEFAULT_SOFTWARE_VERSION = 'v1.0.82';
-const DEFAULT_RELEASE_DATE = '24/11/2026';
+const DEFAULT_SOFTWARE_VERSION = 'v1.0.83';
+const DEFAULT_RELEASE_DATE = '11/12/2026';
 
 type EditionKey = 'event' | 'booth';
 
@@ -98,7 +98,7 @@ const EDITION_CONFIGS: EditionConfig[] = [
     ],
     fallback: {
       size: '910.3 MB',
-      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-event-v1.0.82/PicaPhotobox-Event-Setup-v1.0.82.exe',
+      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-event-v1.0.83/PicaPhotobox-Event-Setup-v1.0.83.exe',
     },
   },
   {
