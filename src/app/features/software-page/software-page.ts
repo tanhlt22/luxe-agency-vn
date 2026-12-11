@@ -97,7 +97,7 @@ const EDITION_CONFIGS: EditionConfig[] = [
       'AI làm đẹp, bộ lọc 3D LUT, ảnh thẻ',
     ],
     fallback: {
-      size: '910.3 MB',
+      size: '934.0 MB',
       url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-event-v1.0.83/PicaPhotobox-Event-Setup-v1.0.83.exe',
     },
   },
