@@ -66,8 +66,8 @@ interface VideoGuide {
   embedUrl: string;
 }
 
-const DEFAULT_SOFTWARE_VERSION = 'v1.0.83';
-const DEFAULT_RELEASE_DATE = '11/12/2026';
+const DEFAULT_SOFTWARE_VERSION = 'v1.0.87';
+const DEFAULT_RELEASE_DATE = '12/12/2026';
 
 type EditionKey = 'event' | 'booth';
 
@@ -97,8 +97,8 @@ const EDITION_CONFIGS: EditionConfig[] = [
       'AI làm đẹp, bộ lọc 3D LUT, ảnh thẻ',
     ],
     fallback: {
-      size: '934.0 MB',
-      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-event-v1.0.83/PicaPhotobox-Event-Setup-v1.0.83.exe',
+      size: '988.7 MB',
+      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-event-v1.0.87/PicaPhotobox-Event-Setup-v1.0.87.exe',
     },
   },
   {
