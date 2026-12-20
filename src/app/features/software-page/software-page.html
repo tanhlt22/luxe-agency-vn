@@ -115,14 +115,14 @@
   </section>
 
   <!-- 1.5 EDITIONS -->
-  <section class="max-w-5xl mx-auto px-6 lg:px-8 mb-20" id="editions">
+  <section class="max-w-6xl mx-auto px-6 lg:px-8 mb-20" id="editions">
     <div class="text-center mb-10">
       <h2 class="text-2xl md:text-3xl font-serif font-bold text-[#2D2D2D] mb-3">Chọn Phiên Bản Phù Hợp</h2>
       <p class="text-sm md:text-base text-[#2D2D2D]/70 font-light max-w-2xl mx-auto leading-relaxed">
-        Pica Photobox có hai phiên bản riêng biệt với bộ cài, bản quyền và cập nhật độc lập. Có thể cài song song trên cùng một máy, nhưng chỉ nên chạy một bản tại một thời điểm.
+        Pica Photobox có bản Sự kiện và 2 bản Phòng chụp tách kênh cập nhật riêng (Base = stable, Vintage = beta) để không bao giờ cập nhật đè giao diện lẫn nhau.
       </p>
     </div>
-    <div class="grid md:grid-cols-2 gap-6">
+    <div class="grid md:grid-cols-3 gap-6">
       <article *ngFor="let ed of editions" class="rounded-3xl bg-white border border-[#B76E79]/25 p-7 shadow-sm flex flex-col">
         <div class="flex items-center justify-between gap-3 mb-3">
           <h3 class="text-xl font-serif font-bold text-[#2D2D2D]">{{ ed.title }}</h3>

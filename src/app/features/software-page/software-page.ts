@@ -66,10 +66,10 @@ interface VideoGuide {
   embedUrl: string;
 }
 
-const DEFAULT_SOFTWARE_VERSION = 'v1.0.99';
+const DEFAULT_SOFTWARE_VERSION = 'v1.0.100';
 const DEFAULT_RELEASE_DATE = '20/12/2026';
 
-type EditionKey = 'event' | 'booth';
+type EditionKey = 'event' | 'booth' | 'booth-vintage';
 
 interface EditionConfig {
   key: EditionKey;
@@ -79,11 +79,14 @@ interface EditionConfig {
   title: string;
   description: string;
   highlights: string[];
+  defaultVersion: string;
+  skipApiLookup?: boolean;
   fallback: { size: string; url: string };
 }
 
-// Pica Photobox is shipped as two independent products. The fallback values are
-// used until (or unless) the release API answers for that product.
+// Pica Photobox is shipped as Event + two Booth channels (Base=stable, Vintage=beta).
+// Booth cards pin their exact GitHub Release installer URLs so Base (v1.0.100) and
+// Vintage (v1.0.101) never swap links when sharing the pica-booth product code.
 const EDITION_CONFIGS: EditionConfig[] = [
   {
     key: 'event',
@@ -94,8 +97,9 @@ const EDITION_CONFIGS: EditionConfig[] = [
     highlights: [
       'Chế độ Sự kiện theo từng sự kiện, khung ảnh và màn hình tùy biến',
       'Điều khiển từ xa bằng điện thoại, in ảnh tự động, QR Gallery',
-      'AI làm đẹp, bộ lọc 3D LUT, ảnh thẻ',
+      'AI làm đẹp, bộ lọc 3D LUT, ảnh thẻ (.NET 10)',
     ],
+    defaultVersion: 'v1.0.99',
     fallback: {
       size: '958.9 MB',
       url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-event-v1.0.99/PicaPhotobox-Event-Setup-v1.0.99.exe',
@@ -104,17 +108,37 @@ const EDITION_CONFIGS: EditionConfig[] = [
   {
     key: 'booth',
     product: 'pica-booth',
-    label: 'Quán',
-    title: 'Pica Photobox Booth',
-    description: 'Dành cho quán và studio chụp ảnh tự phục vụ: chế độ Phòng chụp, Self-Booth, thanh toán QR, voucher và vòng quay may mắn ngay tại quầy.',
+    label: 'Quán Base',
+    title: 'Pica Photobox Booth Base',
+    description: 'Bản phòng chụp giao diện chuẩn (nhánh stable): ổn định cho các quán đang vận hành, thanh toán QR, voucher và vòng quay may mắn ngay tại quầy.',
     highlights: [
-      'Chế độ Phòng chụp và Self-Booth (chụp theo gói thời gian)',
-      'Thanh toán QR / tiền mặt, voucher, vòng quay may mắn',
-      'AI làm đẹp, bộ lọc 3D LUT, ảnh thẻ',
+      'Nhận cập nhật riêng trên kênh stable (không lẫn giao diện Vintage)',
+      'Chế độ Phòng chụp, Self-Booth, thanh toán QR / voucher',
+      'Đã vá lỗi viền trong môi & lỗi dính frame cũ mờ khi đổi frame',
     ],
+    defaultVersion: 'v1.0.100',
+    skipApiLookup: true,
     fallback: {
-      size: '911.5 MB',
-      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-booth-v1.0.88/PicaPhotobox-Booth-Setup-v1.0.88.exe',
+      size: '910.3 MB',
+      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-booth-v1.0.100/PicaPhotobox-Booth-Setup-v1.0.100.exe',
+    },
+  },
+  {
+    key: 'booth-vintage',
+    product: 'pica-booth',
+    label: 'Quán Vintage',
+    title: 'Pica Photobox Booth Vintage',
+    description: 'Bản phòng chụp giao diện Vintage mới (nhánh beta): đồng bộ từ màn chào, chọn khung, Live View đếm ngược LED tới màn TV chia sẻ QR.',
+    highlights: [
+      'Mặc định nhận cập nhật riêng trên kênh beta (không lẫn bản Base)',
+      'Giao diện Vintage tối ưu cảm ứng, thanh zoom gọn sắc nét',
+      'Đã vá lỗi viền trong môi & lỗi dính frame cũ mờ khi đổi frame',
+    ],
+    defaultVersion: 'v1.0.101',
+    skipApiLookup: true,
+    fallback: {
+      size: '872.7 MB',
+      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-booth-v1.0.101/PicaPhotobox-Booth-Setup-v1.0.101.exe',
     },
   },
 ];
@@ -148,7 +172,7 @@ export class SoftwarePage implements OnInit {
   readonly installerAvailable = signal(true);
   readonly editions: EditionDownload[] = EDITION_CONFIGS.map((config) => ({
     ...config,
-    version: signal(DEFAULT_SOFTWARE_VERSION),
+    version: signal(config.defaultVersion),
     releaseDate: signal(DEFAULT_RELEASE_DATE),
     fileSize: signal(config.fallback.size),
     downloadUrl: signal(config.fallback.url),
@@ -394,10 +418,24 @@ export class SoftwarePage implements OnInit {
 
   releaseUpdates: ReleaseUpdate[] = [
     {
-      version: 'v1.0.99',
+      version: 'v1.0.100 / v1.0.101',
       releaseDate: '20/12/2026',
       isLatest: true,
       tagText: 'Bản mới nhất',
+      summary: 'Tách riêng kênh cập nhật OTA cho bản Quán Base (stable • v1.0.100) và Quán Vintage (beta • v1.0.101), đồng bộ bản vá màu môi & lỗi đổi frame cho cả Sự kiện (v1.0.99) và Phòng chụp.',
+      downloadSize: 'Event 958.9 MB (v1.0.99) • Booth Base 910.3 MB (v1.0.100) • Booth Vintage 872.7 MB (v1.0.101)',
+      changes: [
+        { category: 'improved', label: 'Tách kênh cập nhật Base / Vintage', text: 'Bản Quán Base mặc định nhận update kênh stable; bản Quán Vintage mặc định nhận update kênh beta để không bị cập nhật đè giao diện lẫn nhau.' },
+        { category: 'fixed', label: 'Sửa lỗi màu môi & viền trong môi', text: 'Chặn làm tối rãnh môi trong ApplyFeatureClarity, nâng ngưỡng bảo vệ vùng tối/bóng sáng đèn flash và dùng median/adaptive cavity cho mặt nạ môi để màu môi đều tự nhiên.' },
+        { category: 'fixed', label: 'Sửa lỗi đổi frame ở màn Xem lại & Chỉnh sửa', text: 'Đồng bộ photo_sessions.frame_id xuống SQLite và xóa cache overlay cũ để tránh hiện vệt bóng frame cũ mờ trên bản in.' },
+        { category: 'improved', label: 'Chất lượng xuất ảnh 2x6 & 4x6', text: 'Nâng trần xuất ảnh dải 2x6 lên 1800×5400px, 4x6 lên 2400×3600px, JPEG Chroma 4:4:4 Q96/Q98 300 DPI, CatmullRom overlay upscale và tắt double-sharpen khi in.' }
+      ]
+    },
+    {
+      version: 'v1.0.99',
+      releaseDate: '20/12/2026',
+      isLatest: false,
+      tagText: 'Bản trước',
       summary: 'Phát hành bộ cài Pica Photobox Event v1.0.99 (.NET 10) với nâng cấp chất lượng in 2x6 5400px, sửa lỗi viền trong môi bị đen/không đều và lỗi dính lớp frame cũ mờ khi đổi frame ở màn xem lại.',
       downloadSize: 'Event 958.9 MB (v1.0.99) • Booth (v1.0.99)',
       changes: [
@@ -715,6 +753,7 @@ export class SoftwarePage implements OnInit {
   }
 
   private async loadEditionRelease(edition: EditionDownload): Promise<void> {
+    if (edition.skipApiLookup) return;
     try {
       const response = await firstValueFrom(this.http.get<PublicReleaseResponse>(
         `${environment.softwareReleaseApiUrl}/download/latest/metadata`,
