@@ -66,8 +66,8 @@ interface VideoGuide {
   embedUrl: string;
 }
 
-const DEFAULT_SOFTWARE_VERSION = 'v1.0.89';
-const DEFAULT_RELEASE_DATE = '15/12/2026';
+const DEFAULT_SOFTWARE_VERSION = 'v1.0.99';
+const DEFAULT_RELEASE_DATE = '20/12/2026';
 
 type EditionKey = 'event' | 'booth';
 
@@ -97,8 +97,8 @@ const EDITION_CONFIGS: EditionConfig[] = [
       'AI làm đẹp, bộ lọc 3D LUT, ảnh thẻ',
     ],
     fallback: {
-      size: '967.5 MB',
-      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-event-v1.0.89/PicaPhotobox-Event-Setup-v1.0.89.exe',
+      size: '958.9 MB',
+      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-event-v1.0.99/PicaPhotobox-Event-Setup-v1.0.99.exe',
     },
   },
   {
@@ -394,10 +394,23 @@ export class SoftwarePage implements OnInit {
 
   releaseUpdates: ReleaseUpdate[] = [
     {
-      version: 'v1.0.88',
-      releaseDate: '12/12/2026',
+      version: 'v1.0.99',
+      releaseDate: '20/12/2026',
       isLatest: true,
       tagText: 'Bản mới nhất',
+      summary: 'Phát hành bộ cài Pica Photobox Event v1.0.99 (.NET 10) với nâng cấp chất lượng in 2x6 5400px, sửa lỗi viền trong môi bị đen/không đều và lỗi dính lớp frame cũ mờ khi đổi frame ở màn xem lại.',
+      downloadSize: 'Event 958.9 MB (v1.0.99) • Booth (v1.0.99)',
+      changes: [
+        { category: 'fixed', label: 'Sửa lỗi màu môi & viền trong môi', text: 'Chặn làm tối rãnh môi trong ApplyFeatureClarity, nâng ngưỡng bảo vệ vùng tối/bóng sáng đèn flash và dùng median/adaptive cavity cho mặt nạ môi để màu môi đều tự nhiên.' },
+        { category: 'fixed', label: 'Sửa lỗi đổi frame ở màn Xem lại & Chỉnh sửa', text: 'Đồng bộ photo_sessions.frame_id xuống SQLite và xóa cache overlay cũ để tránh hiện vệt bóng frame cũ mờ trên bản in.' },
+        { category: 'improved', label: 'Chất lượng xuất ảnh 2x6 & 4x6', text: 'Nâng trần xuất ảnh dải 2x6 lên 1800×5400px, 4x6 lên 2400×3600px, JPEG Chroma 4:4:4 Q96/Q98 300 DPI, CatmullRom overlay upscale và tắt double-sharpen khi in.' }
+      ]
+    },
+    {
+      version: 'v1.0.88',
+      releaseDate: '12/12/2026',
+      isLatest: false,
+      tagText: 'Bản trước',
       summary: 'Phát hành bản Quán (Booth) v1.0.88 với giao diện Vintage hoàn toàn mới, đồng bộ luồng chụp & chỉnh sửa ảnh tối ưu cho màn hình cảm ứng (Event đồng bộ v1.0.87).',
       downloadSize: 'Booth 911.5 MB • Event 988.7 MB (v1.0.87)',
       changes: [
