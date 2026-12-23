@@ -66,8 +66,8 @@ interface VideoGuide {
   embedUrl: string;
 }
 
-const DEFAULT_SOFTWARE_VERSION = 'v1.0.100';
-const DEFAULT_RELEASE_DATE = '20/12/2026';
+const DEFAULT_SOFTWARE_VERSION = 'v1.0.108';
+const DEFAULT_RELEASE_DATE = '24/12/2026';
 
 type EditionKey = 'event' | 'booth' | 'booth-vintage';
 
@@ -85,8 +85,8 @@ interface EditionConfig {
 }
 
 // Pica Photobox is shipped as Event + two Booth channels (Base=stable, Vintage=beta).
-// Booth cards pin their exact GitHub Release installer URLs so Base (v1.0.100) and
-// Vintage (v1.0.101) never swap links when sharing the pica-booth product code.
+// Booth cards pin their exact GitHub Release installer URLs so Base (v1.0.107) and
+// Vintage (v1.0.108) never swap links when sharing the pica-booth product code.
 const EDITION_CONFIGS: EditionConfig[] = [
   {
     key: 'event',
@@ -99,10 +99,10 @@ const EDITION_CONFIGS: EditionConfig[] = [
       'Điều khiển từ xa bằng điện thoại, in ảnh tự động, QR Gallery',
       'AI làm đẹp, bộ lọc 3D LUT, ảnh thẻ (.NET 10)',
     ],
-    defaultVersion: 'v1.0.99',
+    defaultVersion: 'v1.0.100',
     fallback: {
-      size: '958.9 MB',
-      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-event-v1.0.99/PicaPhotobox-Event-Setup-v1.0.99.exe',
+      size: '743.6 MB',
+      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-event-v1.0.100/PicaPhotobox-Event-Setup-v1.0.100.exe',
     },
   },
   {
@@ -114,13 +114,13 @@ const EDITION_CONFIGS: EditionConfig[] = [
     highlights: [
       'Nhận cập nhật riêng trên kênh stable (không lẫn giao diện Vintage)',
       'Chế độ Phòng chụp, Self-Booth, thanh toán QR / voucher',
-      'Đã vá lỗi viền trong môi & lỗi dính frame cũ mờ khi đổi frame',
+      'Hỗ trợ máy ảnh Canon, Sony, Nikon, Fuji; gửi ảnh lên Drive tiếp tục khi rớt mạng',
     ],
-    defaultVersion: 'v1.0.100',
+    defaultVersion: 'v1.0.107',
     skipApiLookup: true,
     fallback: {
-      size: '910.3 MB',
-      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-booth-v1.0.100/PicaPhotobox-Booth-Setup-v1.0.100.exe',
+      size: '687.8 MB',
+      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-booth-v1.0.107/PicaPhotobox-Booth-Setup-v1.0.107.exe',
     },
   },
   {
@@ -132,13 +132,13 @@ const EDITION_CONFIGS: EditionConfig[] = [
     highlights: [
       'Mặc định nhận cập nhật riêng trên kênh beta (không lẫn bản Base)',
       'Giao diện Vintage tối ưu cảm ứng, thanh zoom gọn sắc nét',
-      'Đã vá lỗi viền trong môi & lỗi dính frame cũ mờ khi đổi frame',
+      'Hỗ trợ máy ảnh Canon, Sony, Nikon, Fuji; gửi ảnh lên Drive tiếp tục khi rớt mạng',
     ],
-    defaultVersion: 'v1.0.101',
+    defaultVersion: 'v1.0.108',
     skipApiLookup: true,
     fallback: {
-      size: '872.7 MB',
-      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-booth-v1.0.101/PicaPhotobox-Booth-Setup-v1.0.101.exe',
+      size: '688.7 MB',
+      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-booth-v1.0.108/PicaPhotobox-Booth-Setup-v1.0.108.exe',
     },
   },
 ];
