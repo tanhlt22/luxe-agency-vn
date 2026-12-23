@@ -419,10 +419,27 @@ export class SoftwarePage implements OnInit {
 
   releaseUpdates: ReleaseUpdate[] = [
     {
-      version: 'v1.0.100 / v1.0.101',
-      releaseDate: '20/12/2026',
+      version: 'v1.0.100 / v1.0.107 / v1.0.108',
+      releaseDate: '24/12/2026',
       isLatest: true,
       tagText: 'Bản mới nhất',
+      summary: 'Bản mới cho cả Sự kiện (v1.0.100), Quán Base (v1.0.107) và Quán Vintage (v1.0.108): giao diện chạy native hoàn toàn, hỗ trợ đủ bốn hãng máy ảnh và sửa nhiều lỗi khi chụp, xem lại.',
+      downloadSize: 'Event 743.6 MB (v1.0.100) • Booth Base 687.8 MB (v1.0.107) • Booth Vintage 688.7 MB (v1.0.108)',
+      changes: [
+        { category: 'new', label: 'Máy ảnh Canon, Sony, Nikon, Fujifilm', text: 'Bổ sung và hoàn thiện kết nối Nikon, Sony, Fujifilm, có hướng dẫn xử lý khi máy ảnh báo lỗi.' },
+        { category: 'new', label: 'Giao diện native hoàn toàn', text: 'Không còn dùng trình duyệt nhúng, bộ cài nhẹ hơn khoảng 180 - 220 MB.' },
+        { category: 'improved', label: 'Tải ảnh lên Drive', text: 'Tự tiếp tục phần còn dở khi mạng rớt giữa chừng.' },
+        { category: 'improved', label: 'Live View & đồng hồ đếm ngược', text: 'Live View mượt hơn, thời điểm máy chụp khớp hơn với lúc đồng hồ về 0.' },
+        { category: 'fixed', label: 'Màn Xem lại & Chỉnh sửa', text: 'Hết giờ đúng lúc bấm chụp lại không còn nhảy sang màn QR; nút X thoát hẳn phiên.' },
+        { category: 'fixed', label: 'Mã QR trong khung', text: 'Viền trắng mỏng hơn, đúng vị trí và kích thước đã đặt.' },
+        { category: 'fixed', label: 'Bộ cài đầy đủ hơn', text: 'Kèm sẵn ffmpeg để dựng video và ảnh trang phục cho ảnh thẻ.' },
+      ],
+    },
+    {
+      version: 'v1.0.100 / v1.0.101',
+      releaseDate: '20/12/2026',
+      isLatest: false,
+      tagText: 'Bản trước',
       summary: 'Tách riêng kênh cập nhật OTA cho bản Quán Base (stable • v1.0.100) và Quán Vintage (beta • v1.0.101), đồng bộ bản vá màu môi & lỗi đổi frame cho cả Sự kiện (v1.0.99) và Phòng chụp.',
       downloadSize: 'Event 958.9 MB (v1.0.99) • Booth Base 910.3 MB (v1.0.100) • Booth Vintage 872.7 MB (v1.0.101)',
       changes: [
