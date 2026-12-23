@@ -85,7 +85,7 @@ interface EditionConfig {
 }
 
 // Pica Photobox is shipped as Event + two Booth channels (Base=stable, Vintage=beta).
-// Booth cards pin their exact GitHub Release installer URLs so Base (v1.0.107) and
+// All cards pin their exact GitHub Release installer URLs so Base (v1.0.107) and
 // Vintage (v1.0.108) never swap links when sharing the pica-booth product code.
 const EDITION_CONFIGS: EditionConfig[] = [
   {
@@ -100,6 +100,7 @@ const EDITION_CONFIGS: EditionConfig[] = [
       'AI làm đẹp, bộ lọc 3D LUT, ảnh thẻ (.NET 10)',
     ],
     defaultVersion: 'v1.0.100',
+    skipApiLookup: true,
     fallback: {
       size: '743.6 MB',
       url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-event-v1.0.100/PicaPhotobox-Event-Setup-v1.0.100.exe',
