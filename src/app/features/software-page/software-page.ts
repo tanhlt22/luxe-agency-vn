@@ -1,7 +1,6 @@
 import { Component, inject, OnInit, signal, WritableSignal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
-import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../../environments/environment';
@@ -27,13 +26,6 @@ interface SoftwareFeature {
   badge?: string;
 }
 
-interface InstallStep {
-  step: string;
-  title: string;
-  description: string;
-  note?: string;
-}
-
 interface FaqItem {
   question: string;
   answer: string;
@@ -54,16 +46,6 @@ interface TechLimitation {
   description: string;
   items: TechLimitationItem[];
   recommendation: string;
-}
-
-interface VideoGuide {
-  id: string;
-  step: string;
-  title: string;
-  description: string;
-  driveId: string;
-  url: string;
-  embedUrl: string;
 }
 
 const DEFAULT_SOFTWARE_VERSION = 'v1.0.108';
@@ -241,31 +223,10 @@ export class SoftwarePage implements OnInit {
     }
   ];
 
-  installSteps: InstallStep[] = [
-    {
-      step: '01',
-      title: 'Tải bộ cài đặt Pica Photobox',
-      description: 'Nhấp vào nút "Tải Bản Cài Đặt (Windows 64-bit)" ở đầu trang để tải bộ cài Pica Photobox về máy tính của bạn.',
-      note: 'Dung lượng được hiển thị theo bộ cài đang phát hành. Hãy đảm bảo đường truyền ổn định.'
-    },
-    {
-      step: '02',
-      title: 'Chạy trình cài đặt & Cấp quyền',
-      description: 'Mở file vừa tải về, chọn "Run as administrator" (Chạy với quyền Quản trị viên). Chọn thư mục cài đặt mặc định và nhấn "Tiếp tục".',
-      note: 'Nếu Windows SmartScreen xuất hiện, chọn More Info > Run Anyway.'
-    },
-    {
-      step: '03',
-      title: 'Kết nối Máy Ảnh & Cài Driver Máy In',
-      description: 'Cắm cáp USB máy ảnh (Canon, Sony, Nikon, Fuji) vào máy tính — Pica Photobox đã tích hợp sẵn bộ SDK điều khiển chính hãng, tự nhận diện ngay mà không cần cài thêm Canon EOS Utility. Đối với máy in nhiệt sự kiện (DNP, Citizen, Hiti...), hãy cài đặt driver chính hãng của máy in trên Windows.',
-      note: 'Lưu ý: Tuyệt đối không mở Canon EOS Utility khi chạy Pica Photobox để tránh xung đột cổng USB.'
-    },
-    {
-      step: '04',
-      title: 'Kích hoạt License & Vận hành',
-      description: 'Mở biểu tượng Pica Photobox ngoài màn hình Desktop. Đăng nhập hoặc kích hoạt License Key để bắt đầu setup sự kiện ngay lập tức.',
-      note: 'Liên hệ bộ phận vận hành để nhận mã kích hoạt phù hợp với thiết bị của bạn.'
-    }
+  readonly guideLinks = [
+    { key: 'event', label: 'Bản Sự Kiện', image: '/guides/event/khach-result.webp' },
+    { key: 'base', label: 'Phòng Base', image: '/guides/base/khach-welcome.webp' },
+    { key: 'vintage', label: 'Phòng Vintage', image: '/guides/vintage/khach-welcome.webp' },
   ];
 
   techLimitations: TechLimitation[] = [
@@ -829,155 +790,6 @@ export class SoftwarePage implements OnInit {
     this.faqs[index].isOpen = !this.faqs[index].isOpen;
   }
 
-  private readonly sanitizer = inject(DomSanitizer);
-
-  readonly videoGuides: VideoGuide[] = [
-    {
-      id: 'full',
-      step: 'FULL',
-      title: 'Hướng dẫn đầy đủ từ A-Z',
-      description: 'Video tổng hợp toàn bộ quy trình cài đặt, cấu hình và vận hành Pica Photobox.',
-      driveId: '16vqblvqPsHaXQjh61G0783tlGVCUvA6j',
-      url: 'https://drive.google.com/file/d/16vqblvqPsHaXQjh61G0783tlGVCUvA6j/view',
-      embedUrl: 'https://drive.google.com/file/d/16vqblvqPsHaXQjh61G0783tlGVCUvA6j/preview',
-    },
-    {
-      id: '00',
-      step: '00',
-      title: 'Tải và cài đặt phần mềm',
-      description: 'Hướng dẫn tải bộ cài và cài đặt Pica Photobox lên máy tính Windows.',
-      driveId: '1XaH7hDMry68OkIlwcxnffw7f00JZw3G8',
-      url: 'https://drive.google.com/file/d/1XaH7hDMry68OkIlwcxnffw7f00JZw3G8/view',
-      embedUrl: 'https://drive.google.com/file/d/1XaH7hDMry68OkIlwcxnffw7f00JZw3G8/preview',
-    },
-    {
-      id: '01',
-      step: '01',
-      title: 'Kích hoạt bản quyền',
-      description: 'Nhập key bản quyền và kích hoạt thiết bị lần đầu.',
-      driveId: '1-jYLqP2W-4lB6_R8qQ7gyVUdb3NRgbRp',
-      url: 'https://drive.google.com/file/d/1-jYLqP2W-4lB6_R8qQ7gyVUdb3NRgbRp/view',
-      embedUrl: 'https://drive.google.com/file/d/1-jYLqP2W-4lB6_R8qQ7gyVUdb3NRgbRp/preview',
-    },
-    {
-      id: '02',
-      step: '02',
-      title: 'Làm quen giao diện quản trị',
-      description: 'Tổng quan các khu vực thiết lập và điều khiển trong màn hình Admin.',
-      driveId: '1MEI2gJ2UGkya9o8hw1CApqdvTPiBSDJ-',
-      url: 'https://drive.google.com/file/d/1MEI2gJ2UGkya9o8hw1CApqdvTPiBSDJ-/view',
-      embedUrl: 'https://drive.google.com/file/d/1MEI2gJ2UGkya9o8hw1CApqdvTPiBSDJ-/preview',
-    },
-    {
-      id: '03',
-      step: '03',
-      title: 'Tạo và quản lý sự kiện',
-      description: 'Tạo sự kiện mới, thiết lập thông số và cô lập dữ liệu theo từng sự kiện.',
-      driveId: '1qfnOBT6HRua4vw9SK_ZOF9N1PzfAtymN',
-      url: 'https://drive.google.com/file/d/1qfnOBT6HRua4vw9SK_ZOF9N1PzfAtymN/view',
-      embedUrl: 'https://drive.google.com/file/d/1qfnOBT6HRua4vw9SK_ZOF9N1PzfAtymN/preview',
-    },
-    {
-      id: '04',
-      step: '04',
-      title: 'Thiết lập khung ảnh (Frame)',
-      description: 'Thêm khung ảnh PNG, căn chỉnh tọa độ các ô ảnh và xem trước.',
-      driveId: '1SXdBR4q9ApErssjJWHp67l9s3YIzLnxX',
-      url: 'https://drive.google.com/file/d/1SXdBR4q9ApErssjJWHp67l9s3YIzLnxX/view',
-      embedUrl: 'https://drive.google.com/file/d/1SXdBR4q9ApErssjJWHp67l9s3YIzLnxX/preview',
-    },
-    {
-      id: '05',
-      step: '05',
-      title: 'Luồng chụp & màn hình Kiosk',
-      description: 'Tùy chỉnh số kiểu chụp, thời gian đếm ngược và giao diện màn hình khách.',
-      driveId: '1C7oj3JgyaPBSSRLyVlAiMe-Y0gKPLgrp',
-      url: 'https://drive.google.com/file/d/1C7oj3JgyaPBSSRLyVlAiMe-Y0gKPLgrp/view',
-      embedUrl: 'https://drive.google.com/file/d/1C7oj3JgyaPBSSRLyVlAiMe-Y0gKPLgrp/preview',
-    },
-    {
-      id: '06',
-      step: '06',
-      title: 'Kết nối & cấu hình máy ảnh',
-      description: 'Kết nối Canon/Sony/Nikon, bật Live View và kiểm tra thông số chụp.',
-      driveId: '1fVvmf6u1-aYgoVlFJlXtfHnVukkzktGK',
-      url: 'https://drive.google.com/file/d/1fVvmf6u1-aYgoVlFJlXtfHnVukkzktGK/view',
-      embedUrl: 'https://drive.google.com/file/d/1fVvmf6u1-aYgoVlFJlXtfHnVukkzktGK/preview',
-    },
-    {
-      id: '07',
-      step: '07',
-      title: 'Bộ lọc màu & làm đẹp AI',
-      description: 'Sử dụng bộ lọc màu 3D LUT và thanh trượt làm đẹp AI Face Beauty.',
-      driveId: '1Mh-8e5bbL_Bvc5P4FWk6IdEzZYAvJhW9',
-      url: 'https://drive.google.com/file/d/1Mh-8e5bbL_Bvc5P4FWk6IdEzZYAvJhW9/view',
-      embedUrl: 'https://drive.google.com/file/d/1Mh-8e5bbL_Bvc5P4FWk6IdEzZYAvJhW9/preview',
-    },
-    {
-      id: '08',
-      step: '08',
-      title: 'Chế độ Ảnh thẻ',
-      description: 'Chụp, căn chỉnh kích thước và xuất ảnh thẻ chuyên nghiệp.',
-      driveId: '1QI5hgbSIZ4GkNTE7Wy8YerAIt2NqddT8',
-      url: 'https://drive.google.com/file/d/1QI5hgbSIZ4GkNTE7Wy8YerAIt2NqddT8/view',
-      embedUrl: 'https://drive.google.com/file/d/1QI5hgbSIZ4GkNTE7Wy8YerAIt2NqddT8/preview',
-    },
-    {
-      id: '09',
-      step: '09',
-      title: 'Cấu hình máy in & in ảnh',
-      description: 'Thiết lập máy in chính, máy in cắt 2x6 (Cut) và chế độ in tự động.',
-      driveId: '1pHRZwTWcM7TuOnHITCzyAcg80o0pxJVW',
-      url: 'https://drive.google.com/file/d/1pHRZwTWcM7TuOnHITCzyAcg80o0pxJVW/view',
-      embedUrl: 'https://drive.google.com/file/d/1pHRZwTWcM7TuOnHITCzyAcg80o0pxJVW/preview',
-    },
-    {
-      id: '10',
-      step: '10',
-      title: 'QR Cloud & đồng bộ ảnh',
-      description: 'Cấu hình đồng bộ ảnh lên Cloud và tạo mã QR cho khách tải ảnh tức thì.',
-      driveId: '1GZfQUKBZbTuXQqrtZV4GLXdn0sTnm9h0',
-      url: 'https://drive.google.com/file/d/1GZfQUKBZbTuXQqrtZV4GLXdn0sTnm9h0/view',
-      embedUrl: 'https://drive.google.com/file/d/1GZfQUKBZbTuXQqrtZV4GLXdn0sTnm9h0/preview',
-    },
-    {
-      id: '11',
-      step: '11',
-      title: 'Thanh toán, vòng quay & voucher',
-      description: 'Thiết lập thanh toán QR, mã giảm giá và vòng quay may mắn tại quầy.',
-      driveId: '1nej_FJrBQCNIRKaA76_6VCRr1y_FqHdk',
-      url: 'https://drive.google.com/file/d/1nej_FJrBQCNIRKaA76_6VCRr1y_FqHdk/view',
-      embedUrl: 'https://drive.google.com/file/d/1nej_FJrBQCNIRKaA76_6VCRr1y_FqHdk/preview',
-    },
-    {
-      id: '12',
-      step: '12',
-      title: 'Hệ thống pin & điều khiển từ xa',
-      description: 'Theo dõi trạng thái pin và điều khiển Kiosk từ xa qua điện thoại.',
-      driveId: '1TPtO2JAhKiuBo1el5eHPnwwBP33jle6p',
-      url: 'https://drive.google.com/file/d/1TPtO2JAhKiuBo1el5eHPnwwBP33jle6p/view',
-      embedUrl: 'https://drive.google.com/file/d/1TPtO2JAhKiuBo1el5eHPnwwBP33jle6p/preview',
-    },
-    {
-      id: '13',
-      step: '13',
-      title: 'Trải nghiệm khách chụp ảnh',
-      description: 'Mô phỏng toàn bộ thao tác của khách hàng trên màn hình cảm ứng Kiosk.',
-      driveId: '1ffnrLTey2-_Z5Oh8e_ETSTIZ_DaECMpA',
-      url: 'https://drive.google.com/file/d/1ffnrLTey2-_Z5Oh8e_ETSTIZ_DaECMpA/view',
-      embedUrl: 'https://drive.google.com/file/d/1ffnrLTey2-_Z5Oh8e_ETSTIZ_DaECMpA/preview',
-    },
-  ];
-
-  readonly selectedVideo = signal<VideoGuide>(this.videoGuides[0]);
-
-  selectVideo(video: VideoGuide): void {
-    this.selectedVideo.set(video);
-  }
-
-  getSafeEmbedUrl(url: string): SafeResourceUrl {
-    return this.sanitizer.bypassSecurityTrustResourceUrl(url);
-  }
 
   scrollToSection(sectionId: string) {
     const el = document.getElementById(sectionId);

@@ -1,0 +1,63 @@
+<div class="pt-28 pb-20 min-h-screen">
+  <section class="max-w-5xl mx-auto px-4 md:px-6">
+    <div class="text-center mb-8">
+      <h1 class="text-3xl md:text-4xl font-serif font-bold text-[#2D2D2D] mb-3">Hướng Dẫn Sử Dụng</h1>
+      <p class="text-base text-[#2D2D2D]/75">Chọn bản bạn đang dùng, làm theo số trên ảnh.</p>
+    </div>
+
+    <nav aria-label="Chọn phiên bản" class="grid grid-cols-3 gap-2 md:gap-4 mb-8">
+      @for (edition of editions; track edition.key) {
+        <a
+          [routerLink]="['/huong-dan', edition.key]"
+          [attr.aria-current]="current().key === edition.key ? 'page' : null"
+          [class]="current().key === edition.key
+            ? 'bg-[#814C53] border-[#814C53] text-white'
+            : 'bg-white border-[#B76E79]/30 text-[#814C53] hover:bg-[#F8C8DC]/20'"
+          class="rounded-xl border px-2 py-3 md:py-4 text-center transition-colors">
+          <span class="block text-sm md:text-lg font-semibold">{{ edition.label }}</span>
+          <span class="hidden md:block text-sm opacity-80">{{ edition.hint }}</span>
+        </a>
+      }
+    </nav>
+
+    <div class="rounded-2xl bg-white border border-[#B76E79]/25 p-5 md:p-6 mb-8">
+      <h2 class="text-lg font-serif font-bold text-[#2D2D2D] mb-3">Trước khi bắt đầu</h2>
+      <ul class="space-y-2 text-base text-[#2D2D2D]/80 list-disc pl-5">
+        <li><a routerLink="/software" class="text-[#814C53] font-medium underline">Tải bộ cài</a>, mở file và bấm Tiếp tục đến hết. Windows cảnh báo thì chọn <b>More info</b> rồi <b>Run anyway</b>.</li>
+        <li>Cắm máy ảnh bằng cáp USB. Tắt phần mềm của hãng máy ảnh (EOS Utility, Imaging Edge...).</li>
+        <li>Cài driver máy in trước khi in.</li>
+      </ul>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-2 mb-10">
+      @for (group of groups(); track group.title; let g = $index) {
+        <button type="button" (click)="scrollToGroup(g)" class="px-4 py-2 rounded-full bg-[#F8C8DC]/30 hover:bg-[#F8C8DC]/50 text-[#814C53] text-sm font-medium transition-colors cursor-pointer">
+          {{ group.title }}
+        </button>
+      }
+    </div>
+
+    @for (group of groups(); track current().key + group.title; let g = $index) {
+      <section [id]="'nhom-' + g" class="scroll-mt-24 mb-14">
+        <h2 class="text-2xl md:text-3xl font-serif font-bold text-[#814C53] mb-6">{{ group.title }}</h2>
+        @for (step of group.steps; track step.image; let s = $index) {
+          <article class="mb-10">
+            <h3 class="text-lg md:text-xl font-semibold text-[#2D2D2D] mb-3">{{ s + 1 }}. {{ step.title }}</h3>
+            <a [href]="step.image" target="_blank" rel="noopener" class="block rounded-xl overflow-hidden border border-[#B76E79]/25 shadow-sm bg-[#1a1a1a]">
+              <img [src]="step.image" [alt]="step.title + ': ' + step.notes.join('; ')" width="1600" height="900" loading="lazy" decoding="async" class="block w-full h-auto" />
+            </a>
+            <!-- The words on the picture are too small on a phone. -->
+            <ol class="md:hidden mt-3 space-y-1.5">
+              @for (note of step.notes; track note; let n = $index) {
+                <li class="flex items-start gap-2 text-base text-[#2D2D2D]">
+                  <span class="shrink-0 w-6 h-6 rounded-full bg-[#C2185B] text-white text-sm font-semibold flex items-center justify-center">{{ n + 1 }}</span>
+                  <span>{{ note }}</span>
+                </li>
+              }
+            </ol>
+          </article>
+        }
+      </section>
+    }
+  </section>
+</div>

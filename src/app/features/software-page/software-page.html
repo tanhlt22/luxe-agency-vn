@@ -56,13 +56,13 @@
       </a>
 
       <button 
-        (click)="scrollToSection('video-guides')"
+        (click)="scrollToSection('guides')"
         class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-white/80 border border-[#B76E79]/30 text-[#814C53] font-medium text-base hover:bg-[#F8C8DC]/20 transition-all duration-300">
         <svg class="w-5 h-5 text-[#B76E79]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
         </svg>
-        <span>Video Hướng Dẫn</span>
+        <span>Hướng Dẫn Sử Dụng</span>
       </button>
 
       <button 
@@ -203,117 +203,20 @@
     </div>
   </section>
 
-  <!-- 3. STEP-BY-STEP INSTALLATION GUIDE -->
-  <section class="max-w-7xl mx-auto px-6 lg:px-8 mb-24">
-    <div class="bg-white/80 rounded-3xl border border-[#B76E79]/20 p-8 md:p-12 soft-shadow">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <span class="text-xs font-semibold uppercase tracking-wider text-[#814C53]">Khởi Đầu Đơn Giản</span>
-        <h2 class="text-2xl md:text-3xl font-serif font-bold text-[#2D2D2D] mt-2 mb-3">4 Bước Cài Đặt &amp; Sẵn Sàng Sự Kiện</h2>
-        <p class="text-sm text-[#2D2D2D]/70 font-light">Chỉ mất khoảng 3 đến 5 phút để hoàn tất thiết lập trọn gói một quầy Photobooth hoàn chỉnh.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div *ngFor="let step of installSteps" class="relative bg-[#fdfbf7] rounded-2xl p-6 border border-[#B76E79]/15 flex flex-col justify-between">
-          <div>
-            <div class="text-3xl font-serif font-bold text-rose-gradient mb-3">{{ step.step }}</div>
-            <h3 class="text-base font-serif font-semibold text-[#2D2D2D] mb-2">{{ step.title }}</h3>
-            <p class="text-xs md:text-sm text-[#2D2D2D]/70 font-light leading-relaxed mb-4">{{ step.description }}</p>
-          </div>
-          <div *ngIf="step.note" class="text-[11px] text-[#814C53] bg-[#F8C8DC]/30 p-2.5 rounded-lg border border-[#B76E79]/20 flex items-start gap-1.5">
-            <svg class="w-3.5 h-3.5 text-[#B76E79] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-            </svg>
-            <span>{{ step.note }}</span>
-          </div>
-        </div>
-      </div>
+  <!-- 3. HƯỚNG DẪN SỬ DỤNG -->
+  <section id="guides" class="scroll-mt-28 max-w-7xl mx-auto px-6 lg:px-8 mb-24">
+    <div class="text-center mb-8">
+      <h2 class="text-3xl md:text-4xl font-serif font-bold text-[#2D2D2D] mb-3">Hướng Dẫn Sử Dụng</h2>
+      <p class="text-base text-[#2D2D2D]/70">Từng màn hình một, ghi chú ngay trên ảnh.</p>
     </div>
-  </section>
-
-  <!-- 3.4 VIDEO HƯỚNG DẪN SỬ DỤNG -->
-  <section id="video-guides" class="max-w-7xl mx-auto px-6 lg:px-8 mb-24">
-    <div class="text-center mb-12">
-      <span class="inline-block px-3 py-1 rounded-full bg-[#F8C8DC]/30 text-[#814C53] text-xs font-semibold uppercase tracking-wider mb-3">
-        Thư Viện Video
-      </span>
-      <h2 class="text-3xl md:text-4xl font-serif font-bold text-[#2D2D2D] mb-4">
-        Video Hướng Dẫn Sử Dụng
-      </h2>
-      <p class="text-base text-[#2D2D2D]/70 font-light max-w-2xl mx-auto">
-        Xem trực tiếp từng bước cài đặt, cấu hình máy ảnh, máy in và vận hành Pica Photobox qua Google Drive.
-      </p>
-    </div>
-
-    <div class="grid lg:grid-cols-12 gap-8 items-start">
-      <!-- Video Player -->
-      <div class="lg:col-span-7 rounded-3xl bg-white border border-[#B76E79]/25 p-5 shadow-sm">
-        <div class="aspect-video w-full rounded-2xl overflow-hidden bg-[#1a1a1a] mb-5">
-          <iframe
-            [src]="getSafeEmbedUrl(selectedVideo().embedUrl)"
-            class="w-full h-full border-0"
-            allow="autoplay; fullscreen"
-            allowfullscreen>
-          </iframe>
-        </div>
-
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <div class="flex items-center gap-2 mb-1">
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F8C8DC]/40 text-[#814C53]">
-                Bài {{ selectedVideo().step }}
-              </span>
-              <h3 class="text-lg font-serif font-bold text-[#2D2D2D]">
-                {{ selectedVideo().title }}
-              </h3>
-            </div>
-            <p class="text-sm text-[#2D2D2D]/70 font-light">
-              {{ selectedVideo().description }}
-            </p>
-          </div>
-
-          <a
-            [href]="selectedVideo().url"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#F8C8DC]/30 hover:bg-[#F8C8DC]/50 text-[#814C53] text-sm font-medium transition-colors">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-            </svg>
-            <span>Mở Drive</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- Video Playlist -->
-      <div class="lg:col-span-5 rounded-3xl bg-white border border-[#B76E79]/25 p-5 shadow-sm">
-        <div class="flex items-center justify-between mb-4 pb-3 border-b border-[#B76E79]/15">
-          <h3 class="text-base font-serif font-bold text-[#2D2D2D]">Danh sách bài hướng dẫn</h3>
-          <span class="text-xs text-[#814C53] font-medium">{{ videoGuides.length }} video</span>
-        </div>
-
-        <div class="space-y-2 max-h-[460px] overflow-y-auto pr-1">
-          <button
-            *ngFor="let video of videoGuides"
-            type="button"
-            (click)="selectVideo(video)"
-            [ngClass]="selectedVideo().id === video.id
-              ? 'bg-[#F8C8DC]/30 border-[#B76E79]/50 text-[#2D2D2D]'
-              : 'bg-[#fdfbf7]/60 border-transparent hover:bg-[#F8C8DC]/15 text-[#2D2D2D]/80'"
-            class="w-full text-left p-3.5 rounded-2xl border transition-all duration-200 flex items-start gap-3">
-            <span
-              [ngClass]="selectedVideo().id === video.id
-                ? 'bg-[#B76E79] text-white'
-                : 'bg-[#F8C8DC]/40 text-[#814C53]'"
-              class="shrink-0 px-2 py-0.5 rounded-lg text-xs font-semibold mt-0.5">
-              {{ video.step }}
-            </span>
-            <div class="min-w-0 flex-1">
-              <p class="text-sm font-semibold truncate">{{ video.title }}</p>
-              <p class="text-xs text-[#2D2D2D]/60 font-light line-clamp-1 mt-0.5">{{ video.description }}</p>
-            </div>
-          </button>
-        </div>
-      </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <a *ngFor="let guide of guideLinks" [routerLink]="['/huong-dan', guide.key]" class="block rounded-2xl overflow-hidden bg-white border border-[#B76E79]/25 shadow-sm hover:shadow-lg transition-shadow">
+        <img [src]="guide.image" [alt]="guide.label" width="1600" height="900" loading="lazy" class="block w-full h-auto" />
+        <span class="flex items-center justify-between p-5 text-[#814C53] font-semibold">
+          <span>{{ guide.label }}</span>
+          <span aria-hidden="true">→</span>
+        </span>
+      </a>
     </div>
   </section>
 
