@@ -1,7 +1,13 @@
+<ng-template #ownerFields>
+  <label class="text-sm text-[#6b5a5d]">Số điện thoại chủ máy
+    <input type="tel" name="phone" [(ngModel)]="phone" autocomplete="off" placeholder="Để trống nếu là máy của bạn" class="block mt-1 w-full sm:w-60 px-3 py-2.5 rounded-lg border border-[#B76E79]/40 bg-white text-[#2D2D2D]" />
+  </label>
+</ng-template>
+
 <div class="min-h-screen bg-[#FBF7F6] px-4 py-8 md:py-12">
   @if (!secret()) {
     <form (ngSubmit)="login()" class="max-w-md mx-auto mt-[10vh] bg-white rounded-2xl border border-[#B76E79]/20 p-6 md:p-8">
-      <h1 class="text-2xl font-serif font-semibold text-[#814C53]">Quản lý tất cả máy</h1>
+      <h1 class="text-2xl font-serif font-semibold text-[#814C53]">Quản lý máy</h1>
       <p class="mt-2 mb-6 text-sm text-[#6b5a5d]">Chỉ dành cho super admin.</p>
       <label for="super-password" class="block mb-2 text-sm font-semibold text-[#2D2D2D]">Mật khẩu super admin</label>
       <input id="super-password" name="password" type="password" [(ngModel)]="passwordInput" autocomplete="current-password"
@@ -12,20 +18,24 @@
       </button>
     </form>
   } @else {
-    <div class="max-w-5xl mx-auto">
-      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
-        <h1 class="text-2xl font-serif font-semibold text-[#814C53]">Quản lý tất cả máy</h1>
-        <div class="flex gap-2 text-sm">
-          <button type="button" (click)="load()" [disabled]="loading()" class="px-3 py-2 rounded-lg border border-[#B76E79]/40 bg-white text-[#814C53] cursor-pointer disabled:opacity-60">
-            {{ loading() ? 'Đang tải...' : 'Làm mới' }}
-          </button>
-          <button type="button" (click)="logout()" class="px-3 py-2 rounded-lg border border-[#B76E79]/40 bg-white text-[#814C53] cursor-pointer">Đăng xuất</button>
+    <div class="max-w-4xl mx-auto">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <h1 class="text-2xl font-serif font-semibold text-[#814C53]">Quản lý máy</h1>
+        <div class="flex gap-5 text-sm font-semibold text-[#814C53]">
+          <button type="button" (click)="load()" [disabled]="loading()" class="py-2 cursor-pointer hover:underline disabled:opacity-60">{{ loading() ? 'Đang tải...' : 'Làm mới' }}</button>
+          <button type="button" (click)="logout()" class="py-2 cursor-pointer hover:underline">Đăng xuất</button>
         </div>
       </div>
 
-      <label for="machine-search" class="sr-only">Tìm máy</label>
-      <input id="machine-search" type="search" [ngModel]="search()" (ngModelChange)="search.set($event)" placeholder="Tìm theo tên máy, mã ghép nối, mã máy"
-             class="w-full mb-6 px-4 py-3 rounded-lg border border-[#B76E79]/40 bg-white focus:outline-2 focus:outline-[#814C53]" />
+      <div class="flex flex-wrap gap-x-6 mb-5 border-b border-[#B76E79]/25" role="group" aria-label="Phiên bản phần mềm">
+        @for (t of tabs(); track t.key) {
+          <button type="button" (click)="showTab(t.key)" [attr.aria-pressed]="edition() === t.key"
+                  [class]="edition() === t.key ? 'py-3 -mb-px cursor-pointer font-semibold text-[#814C53] border-b-2 border-[#814C53]' : 'py-3 -mb-px cursor-pointer text-[#6b5a5d] border-b-2 border-transparent hover:text-[#814C53]'">
+            {{ t.name }} ({{ t.total }})
+            @if (t.waiting) { <span class="ml-1 px-2 py-0.5 rounded-md bg-amber-200 text-xs font-semibold text-amber-950">{{ t.waiting }} chờ</span> }
+          </button>
+        }
+      </div>
 
       <div aria-live="polite">
         @if (error()) { <p class="mb-4 p-3 rounded-lg bg-red-50 text-sm text-red-700">{{ error() }}</p> }
@@ -33,96 +43,99 @@
       </div>
 
       @if (waiting().length) {
-        <section class="mb-8 bg-amber-50 rounded-2xl border border-amber-300 px-4 md:px-6 py-4">
-          <h2 class="font-semibold text-[#2D2D2D]">Chờ xác minh ({{ waiting().length }})</h2>
-          <p class="text-sm text-[#6b5a5d]">Đối chiếu mã ghép nối với chủ máy trước khi xác minh.</p>
-          <ul class="divide-y divide-amber-300/60">
-            @for (m of waiting(); track m.id) {
-              <li class="py-4 flex flex-wrap items-end gap-3">
-                <div class="flex-1 min-w-[220px]">
-                  <div class="font-semibold text-[#2D2D2D] break-words">{{ m.computerName }}</div>
-                  <div class="text-sm text-[#6b5a5d]">Mã ghép nối <b class="text-[#2D2D2D]">{{ m.pairingCode || 'không có' }}</b>, gọi về lúc {{ formatTime(m.lastSeenAt) }}</div>
-                </div>
-                <label class="text-sm text-[#6b5a5d]">Tên hiển thị
-                  <input [(ngModel)]="names[m.id]" [placeholder]="m.computerName" class="block mt-1 w-44 px-3 py-2 rounded-lg border border-[#B76E79]/40 bg-white text-[#2D2D2D]" />
-                </label>
-                <label class="text-sm text-[#6b5a5d]">Thuộc web
-                  <select [(ngModel)]="storeChoice[m.id]" class="block mt-1 px-3 py-2 rounded-lg border border-[#B76E79]/40 bg-white text-[#2D2D2D]">
-                    @for (s of stores(); track s.id) { <option [value]="s.id">{{ s.name }}</option> }
-                  </select>
-                </label>
-                <button type="button" (click)="approve(m)" [disabled]="busyId() === m.id" class="px-4 py-2 rounded-lg bg-[#814C53] text-white font-semibold cursor-pointer hover:bg-[#6d3f46] disabled:opacity-60">
-                  {{ busyId() === m.id ? 'Đang xử lý...' : 'Xác minh' }}
-                </button>
-              </li>
-            }
-          </ul>
-        </section>
-      }
-
-      <section class="bg-white rounded-2xl border border-[#B76E79]/20 px-4 md:px-6 py-4">
-        <h2 class="font-semibold text-[#2D2D2D]">Đã xác minh ({{ approved().length }})</h2>
-        @if (approved().length === 0) { <p class="py-4 text-sm text-[#6b5a5d]">Chưa có máy nào.</p> }
-        <ul class="divide-y divide-[#B76E79]/15">
-          @for (m of approved(); track m.id) {
+        <ul class="mb-5 bg-amber-50 rounded-2xl border border-amber-300 px-4 md:px-6 divide-y divide-amber-300/60">
+          @for (m of waiting(); track m.id) {
             <li class="py-4">
-              <div class="flex flex-wrap items-start justify-between gap-3">
-                <div class="min-w-[220px] flex-1">
-                  <div class="font-semibold text-[#2D2D2D] break-words">{{ title(m) }}</div>
-                  <div class="text-sm text-[#6b5a5d]">
-                    <span [class]="m.liveStatus === 'OFFLINE' ? '' : 'font-semibold text-emerald-700'">{{ m.liveStatus === 'OFFLINE' ? 'Đang tắt' : 'Đang hoạt động' }}</span>,
-                    cập nhật {{ formatTime(m.lastHeartbeatAt) }}
-                  </div>
-                  <div class="text-sm text-[#6b5a5d]">{{ m.computerName }}, {{ storeName(m.storeId) }}@if (m.appVersion) {, bản {{ m.appVersion }}}</div>
-                  @if (!m.tokenClaimed) { <div class="text-sm text-amber-800">Máy chưa nhận token, sẽ tự nhận khi mở app và có mạng.</div> }
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="font-semibold text-[#2D2D2D] break-words">{{ m.computerName }}</div>
+                  <div class="text-sm text-[#6b5a5d]">Chờ xác minh, mở app lúc {{ formatTime(m.lastSeenAt) }}</div>
                 </div>
-                <div class="text-sm">
-                  <div class="text-[#6b5a5d]">Mã máy cho chủ máy</div>
-                  @if (m.ownerCode) {
-                    <div class="font-mono text-base text-[#2D2D2D]">{{ formatCode(m.ownerCode) }}</div>
-                    <button type="button" (click)="copyCode(m)" class="py-1 mr-3 font-semibold text-[#814C53] underline cursor-pointer">Chép để gửi</button>
-                    <button type="button" (click)="createCode(m)" [disabled]="busyId() === m.id" class="py-1 text-[#814C53] underline cursor-pointer">Đổi mã</button>
-                  } @else {
-                    <button type="button" (click)="createCode(m)" [disabled]="busyId() === m.id" class="py-1 font-semibold text-[#814C53] underline cursor-pointer">Tạo mã</button>
-                  }
-                </div>
-              </div>
-              <div class="mt-3 flex flex-wrap gap-2 text-sm">
-                <button type="button" (click)="toggleEvents(m)" [attr.aria-expanded]="openId() === m.id" class="px-3 py-2 rounded-lg bg-[#814C53] text-white cursor-pointer hover:bg-[#6d3f46]">
-                  {{ openId() === m.id ? 'Ẩn sự kiện' : 'Sự kiện (' + m.eventCount + '), ' + m.sessionCount + ' phiên' }}
-                </button>
-                <button type="button" (click)="reissueToken(m)" [disabled]="busyId() === m.id" class="px-3 py-2 rounded-lg border border-[#B76E79]/40 text-[#814C53] cursor-pointer">Cấp lại token</button>
-                <button type="button" (click)="revoke(m)" [disabled]="busyId() === m.id" class="px-3 py-2 rounded-lg border border-red-300 text-red-700 cursor-pointer">Khoá máy</button>
+                @if (openId() !== m.id) {
+                  <button type="button" (click)="toggle(m)" class="px-4 py-2.5 rounded-lg bg-[#814C53] text-sm font-semibold text-white cursor-pointer hover:bg-[#6d3f46]">Xác minh</button>
+                }
               </div>
               @if (openId() === m.id) {
-                <div class="mt-3 pl-3 md:pl-5 border-l-2 border-[#B76E79]/30">
-                  @if (events(); as list) { <app-machine-events [events]="list" [loadSessions]="loadSessions" /> }
-                  @else { <p class="py-3 text-sm text-[#6b5a5d]">Đang tải sự kiện...</p> }
-                </div>
+                <form (ngSubmit)="approve(m)" class="mt-4 flex flex-wrap items-end gap-3">
+                  <label class="text-sm text-[#6b5a5d]">Tên máy
+                    <input name="name" [(ngModel)]="name" class="block mt-1 w-full sm:w-52 px-3 py-2.5 rounded-lg border border-[#B76E79]/40 bg-white text-[#2D2D2D]" />
+                  </label>
+                  <ng-container [ngTemplateOutlet]="ownerFields" />
+                  <label class="text-sm text-[#6b5a5d]">Hiện ở web
+                    <select name="store" [(ngModel)]="storeId" class="block mt-1 px-3 py-2.5 rounded-lg border border-[#B76E79]/40 bg-white text-[#2D2D2D]">
+                      @for (s of stores(); track s.id) { <option [value]="s.id">{{ s.name }}</option> }
+                    </select>
+                  </label>
+                  <div class="w-full flex flex-wrap items-center gap-5 text-sm">
+                    <button type="submit" [disabled]="busy()" class="px-5 py-2.5 rounded-lg bg-[#814C53] font-semibold text-white cursor-pointer hover:bg-[#6d3f46] disabled:opacity-60">{{ busy() ? 'Đang xử lý...' : 'Xác minh máy này' }}</button>
+                    <button type="button" (click)="toggle(m)" class="py-2 text-[#814C53] cursor-pointer hover:underline">Đóng</button>
+                    <button type="button" (click)="revoke(m)" [disabled]="busy()" class="py-2 text-red-700 cursor-pointer hover:underline">Từ chối</button>
+                  </div>
+                </form>
               }
             </li>
           }
         </ul>
-      </section>
+      }
+
+      <ul class="bg-white rounded-2xl border border-[#B76E79]/20 px-4 md:px-6 divide-y divide-[#B76E79]/15">
+        @for (m of approved(); track m.id) {
+          <li>
+            <button type="button" (click)="toggle(m)" [attr.aria-expanded]="openId() === m.id" class="w-full py-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-left cursor-pointer">
+              <span class="flex-1 min-w-[180px]">
+                <span class="block font-semibold text-[#2D2D2D] break-words">{{ title(m) }}</span>
+                <span class="block text-sm text-[#6b5a5d]">
+                  @if (m.liveStatus === 'OFFLINE') { Đang tắt, cập nhật {{ formatTime(m.lastHeartbeatAt) }} }
+                  @else { <span class="font-semibold text-emerald-700">Đang hoạt động</span> }
+                </span>
+              </span>
+              <span class="text-sm text-[#6b5a5d]">{{ m.owner?.phone || 'Chưa gắn chủ máy' }}</span>
+              <span class="text-sm text-[#6b5a5d]">{{ m.sessionCount }} phiên chụp</span>
+              <span class="text-sm font-semibold text-[#814C53]">{{ openId() === m.id ? 'Thu lại' : 'Mở' }}</span>
+            </button>
+
+            @if (openId() === m.id) {
+              <div class="pb-5">
+                <div class="mb-4 p-4 rounded-lg bg-[#FBF7F6]">
+                  <form (ngSubmit)="saveOwner(m)" class="flex flex-wrap items-end gap-3">
+                    <ng-container [ngTemplateOutlet]="ownerFields" />
+                    <button type="submit" [disabled]="busy() || phone.trim() === (m.owner?.phone ?? '')" class="px-4 py-2.5 rounded-lg bg-[#814C53] text-sm font-semibold text-white cursor-pointer hover:bg-[#6d3f46] disabled:opacity-40 disabled:cursor-default">Lưu</button>
+                  </form>
+                  @if (m.owner; as owner) {
+                    <div class="mt-3 flex flex-wrap items-center gap-x-5 text-sm text-[#6b5a5d]">
+                      @if (owner.initialPassword) {
+                        <span>Mật khẩu mặc định: <b class="font-mono text-base text-[#2D2D2D]">{{ owner.initialPassword }}</b></span>
+                        <button type="button" (click)="copyLogin(owner)" class="py-2 font-semibold text-[#814C53] cursor-pointer underline">Chép để gửi</button>
+                      } @else { <span>Chủ máy đã tự đặt mật khẩu.</span> }
+                      <button type="button" (click)="resetPassword(owner)" [disabled]="busy()" class="py-2 text-[#814C53] cursor-pointer hover:underline">Đặt lại mật khẩu</button>
+                    </div>
+                  }
+                </div>
+                @if (events(); as list) { <app-machine-events [events]="list" [loadSessions]="loadSessions" /> }
+                @else { <p class="py-3 text-sm text-[#6b5a5d]">Đang tải sự kiện...</p> }
+                <div class="mt-2 pt-3 border-t border-[#B76E79]/15 flex flex-wrap items-center gap-x-5 text-sm text-[#6b5a5d]">
+                  <span class="flex-1 min-w-[200px]">{{ m.computerName }}, {{ storeName(m.storeId) }}@if (m.appVersion) {, bản {{ m.appVersion }}}</span>
+                  <button type="button" (click)="reissueToken(m)" [disabled]="busy()" class="py-2 text-[#814C53] cursor-pointer hover:underline">Kết nối lại</button>
+                  <button type="button" (click)="revoke(m)" [disabled]="busy()" class="py-2 text-red-700 cursor-pointer hover:underline">Khoá máy</button>
+                </div>
+              </div>
+            }
+          </li>
+        } @empty { <li class="py-6 text-sm text-[#6b5a5d]">Chưa có máy nào ở phiên bản này.</li> }
+      </ul>
 
       @if (revoked().length) {
-        <section class="mt-8 bg-white rounded-2xl border border-[#B76E79]/20 px-4 md:px-6 py-4">
-          <h2 class="font-semibold text-[#2D2D2D]">Đã khoá ({{ revoked().length }})</h2>
+        <details class="mt-5 text-sm">
+          <summary class="py-2 cursor-pointer text-[#6b5a5d]">Máy đã khoá ({{ revoked().length }})</summary>
           <ul class="divide-y divide-[#B76E79]/15">
             @for (m of revoked(); track m.id) {
-              <li class="py-3 flex flex-wrap items-center gap-3">
-                <div class="flex-1 min-w-[220px]">
-                  <div class="font-semibold text-[#2D2D2D] break-words">{{ title(m) }}</div>
-                  <div class="text-sm text-[#6b5a5d]">Gọi về lúc {{ formatTime(m.lastSeenAt) }}</div>
-                </div>
-                <select [(ngModel)]="storeChoice[m.id]" [attr.aria-label]="'Web quản lý máy ' + title(m)" class="px-3 py-2 rounded-lg border border-[#B76E79]/40 bg-white text-sm">
-                  @for (s of stores(); track s.id) { <option [value]="s.id">{{ s.name }}</option> }
-                </select>
-                <button type="button" (click)="approve(m)" [disabled]="busyId() === m.id" class="px-3 py-2 rounded-lg border border-[#B76E79]/40 text-sm text-[#814C53] cursor-pointer">Mở khoá</button>
+              <li class="py-3 flex flex-wrap items-center justify-between gap-3">
+                <span class="break-words text-[#2D2D2D]">{{ title(m) }}</span>
+                <button type="button" (click)="reopen(m)" [disabled]="busy()" class="py-2 font-semibold text-[#814C53] cursor-pointer hover:underline">Mở khoá</button>
               </li>
             }
           </ul>
-        </section>
+        </details>
       }
     </div>
   }

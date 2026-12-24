@@ -26,7 +26,16 @@ export interface LiveInfo {
 }
 
 export interface OwnedMachine extends LiveInfo {
+  id: string;
   name: string;
+  edition: string;
+}
+
+export interface MachineOwner {
+  id: string;
+  phone: string;
+  /** Only until the owner sets a password of their own. */
+  initialPassword: string | null;
 }
 
 export interface FleetMachine extends LiveInfo {
@@ -37,7 +46,8 @@ export interface FleetMachine extends LiveInfo {
   status: 'PENDING' | 'APPROVED' | 'REVOKED';
   storeId: string | null;
   pairingCode: string | null;
-  ownerCode: string | null;
+  edition: string;
+  owner: MachineOwner | null;
   tokenClaimed: boolean;
   lastSeenAt: string | null;
   createdAt: string;
@@ -56,7 +66,19 @@ export class ApiError extends Error {
   }
 }
 
-/** Calls the machine server with the caller's secret (super admin password or machine code). */
+const EDITION_NAMES: Record<string, string> = {
+  event: 'Sự kiện',
+  booth: 'Phòng chụp',
+  vintage: 'Phòng chụp Vintage',
+  trione: 'Phòng chụp TriOne'
+};
+export const EDITIONS = Object.keys(EDITION_NAMES);
+
+export function editionName(edition: string): string {
+  return EDITION_NAMES[edition] ?? edition;
+}
+
+/** Calls the machine server with the caller's secret (super admin password or owner session). */
 export async function machineApi<T>(path: string, secret: string, body?: unknown): Promise<T> {
   let response: Response;
   try {
@@ -93,10 +115,6 @@ export function formatTime(raw: string | null | undefined): string {
     : date.toLocaleString('vi-VN', {
         timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric'
       });
-}
-
-export function formatCode(code: string): string {
-  return code.replace(/(.{4})(?=.)/g, '$1-');
 }
 
 export function errorText(error: unknown): string {

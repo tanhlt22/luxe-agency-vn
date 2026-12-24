@@ -1,13 +1,16 @@
 import { Component, computed, signal } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MachineEvents } from './machine-events';
-import { ApiError, FleetMachine, MachineEvent, MachineSession, Store, errorText, formatCode, formatTime, machineApi } from './machine-api';
+import {
+  ApiError, EDITIONS, FleetMachine, MachineEvent, MachineOwner, MachineSession, Store, editionName, errorText, formatTime, machineApi
+} from './machine-api';
 
 const SECRET_KEY = 'pica_super_admin';
 
 @Component({
   selector: 'app-super-admin-page',
-  imports: [FormsModule, MachineEvents],
+  imports: [FormsModule, NgTemplateOutlet, MachineEvents],
   templateUrl: './super-admin-page.html'
 })
 export class SuperAdminPage {
@@ -16,30 +19,33 @@ export class SuperAdminPage {
   machines = signal<FleetMachine[]>([]);
   stores = signal<Store[]>([]);
   loading = signal(false);
-  busyId = signal('');
+  busy = signal(false);
   error = signal('');
   notice = signal('');
-  search = signal('');
 
-  /** What the admin typed or picked for a waiting machine, by machine row id. */
-  names: Record<string, string> = {};
-  storeChoice: Record<string, string> = {};
-
+  edition = signal('');
   openId = signal('');
   events = signal<MachineEvent[] | null>(null);
 
-  private readonly matching = computed(() => {
-    const q = this.search().trim().toLowerCase();
-    return !q ? this.machines() : this.machines().filter(m =>
-      [m.name, m.computerName, m.machineId, m.pairingCode, m.ownerCode && formatCode(m.ownerCode), m.ownerCode]
-        .some(v => v?.toLowerCase().includes(q)));
-  });
-  waiting = computed(() => this.matching().filter(m => m.status === 'PENDING'));
-  approved = computed(() => this.matching().filter(m => m.status === 'APPROVED'));
-  revoked = computed(() => this.matching().filter(m => m.status === 'REVOKED'));
+  /** Form of the open machine. */
+  name = '';
+  phone = '';
+  storeId = '';
+
+  /** One tab per app edition: event and booth always, the others once a machine reports them. */
+  tabs = computed(() => EDITIONS
+    .map(key => {
+      const list = this.machines().filter(m => m.edition === key);
+      return { key, name: editionName(key), total: list.filter(m => m.status === 'APPROVED').length, waiting: list.filter(m => m.status === 'PENDING').length, any: list.length > 0 };
+    })
+    .filter(t => t.any || t.key === 'event' || t.key === 'booth'));
+
+  private readonly inTab = computed(() => this.machines().filter(m => m.edition === this.edition()));
+  waiting = computed(() => this.inTab().filter(m => m.status === 'PENDING'));
+  approved = computed(() => this.inTab().filter(m => m.status === 'APPROVED'));
+  revoked = computed(() => this.inTab().filter(m => m.status === 'REVOKED'));
 
   readonly formatTime = formatTime;
-  readonly formatCode = formatCode;
   readonly loadSessions = async (eventId: string): Promise<MachineSession[]> =>
     (await machineApi<{ sessions: MachineSession[] }>(
       `/v1/super/machines/${encodeURIComponent(this.openId())}/events/${encodeURIComponent(eventId)}/sessions`, this.secret())).sessions;
@@ -60,8 +66,8 @@ export class SuperAdminPage {
     this.secret.set('');
     this.machines.set([]);
     this.openId.set('');
-    this.events.set(null);
     this.passwordInput = '';
+    this.notice.set('');
   }
 
   async load(secret = this.secret()) {
@@ -70,8 +76,8 @@ export class SuperAdminPage {
     try {
       const data = await machineApi<{ machines: FleetMachine[]; stores: Store[] }>('/v1/super/machines', secret);
       this.stores.set(data.stores);
-      for (const m of data.machines) this.storeChoice[m.id] ??= m.storeId ?? data.stores[0].id;
       this.machines.set(data.machines);
+      if (!this.edition()) this.edition.set((this.tabs().find(t => t.waiting) ?? this.tabs()[0]).key);
       this.secret.set(secret);
       this.passwordInput = '';
       sessionStorage.setItem(SECRET_KEY, secret);
@@ -83,6 +89,11 @@ export class SuperAdminPage {
     }
   }
 
+  showTab(key: string) {
+    this.edition.set(key);
+    this.openId.set('');
+  }
+
   storeName(id: string | null): string {
     return this.stores().find(s => s.id === id)?.name ?? '';
   }
@@ -91,65 +102,90 @@ export class SuperAdminPage {
     return m.name || m.computerName;
   }
 
-  async approve(m: FleetMachine) {
-    const store = this.storeName(this.storeChoice[m.id]);
-    if (!confirm(`Xác minh máy "${m.computerName}" (mã ghép nối ${m.pairingCode ?? 'không có'}) cho ${store}?`)) return;
-    await this.act(m, 'approve', { name: this.names[m.id], storeId: this.storeChoice[m.id] },
-      'Đã xác minh. Gửi mã máy cho chủ máy để họ tự xem sự kiện và ảnh.');
-  }
-
-  async reissueToken(m: FleetMachine) {
-    if (!confirm(`Cấp lại token cho "${this.title(m)}"? Chỉ dùng khi máy đang bật mà không gửi được dữ liệu.`)) return;
-    await this.act(m, 'approve', {}, 'Đã cấp lại token. Máy sẽ tự kết nối lại sau ít phút.');
-  }
-
-  async createCode(m: FleetMachine) {
-    if (m.ownerCode && !confirm(`Đổi mã của "${this.title(m)}"? Mã cũ sẽ ngừng dùng được ngay.`)) return;
-    await this.act(m, 'owner-code', {}, 'Đã tạo mã máy mới.');
-  }
-
-  async revoke(m: FleetMachine) {
-    if (!confirm(`Khoá "${this.title(m)}"? Máy sẽ không gửi được dữ liệu và chủ máy không xem được nữa.`)) return;
-    await this.act(m, 'revoke', {}, 'Đã khoá máy.');
-  }
-
-  private async act(m: FleetMachine, action: string, body: object, done: string) {
-    this.busyId.set(m.id);
-    this.error.set('');
-    this.notice.set('');
-    try {
-      await machineApi(`/v1/super/machines/${encodeURIComponent(m.id)}/${action}`, this.secret(), body);
-      this.notice.set(done);
-      await this.load();
-    } catch (e) {
-      this.error.set(errorText(e));
-    } finally {
-      this.busyId.set('');
-    }
-  }
-
-  async toggleEvents(m: FleetMachine) {
+  async toggle(m: FleetMachine) {
     if (this.openId() === m.id) {
       this.openId.set('');
       return;
     }
     this.openId.set(m.id);
+    this.name = this.title(m);
+    this.phone = m.owner?.phone ?? '';
+    this.storeId = m.storeId ?? this.stores()[0].id;
     this.events.set(null);
     this.error.set('');
+    if (m.status !== 'APPROVED') return;
     try {
       const data = await machineApi<{ events: MachineEvent[] }>(`/v1/super/machines/${encodeURIComponent(m.id)}/events`, this.secret());
       if (this.openId() === m.id) this.events.set(data.events);
     } catch (e) {
-      if (this.openId() === m.id) this.openId.set('');
       this.error.set(errorText(e));
     }
   }
 
-  async copyCode(m: FleetMachine) {
-    const text = `Xem sự kiện và ảnh của máy ${this.title(m)}: ${location.origin}/may\nMã máy: ${formatCode(m.ownerCode!)}`;
+  async approve(m: FleetMachine) {
+    const done = await this.act<{ owner?: MachineOwner }>(`machines/${m.id}/approve`, { name: this.name, storeId: this.storeId, ownerPhone: this.phone });
+    if (!done) return;
+    this.openId.set('');
+    const approved = this.approved().find(x => x.id === m.id);
+    if (approved) this.toggle(approved);
+    this.notice.set(done.owner ? 'Đã xác minh. ' + this.ownerNotice(done.owner) : 'Đã xác minh.');
+  }
+
+  async saveOwner(m: FleetMachine) {
+    const done = await this.act<{ owner: MachineOwner | null }>(`machines/${m.id}/owner`, { phone: this.phone });
+    if (done) this.notice.set(done.owner ? this.ownerNotice(done.owner) : 'Đã gỡ chủ máy.');
+  }
+
+  private ownerNotice(owner: MachineOwner): string {
+    return owner.initialPassword
+      ? 'Bấm "Chép để gửi" bên dưới rồi gửi cho chủ máy.'
+      : `${owner.phone} đã có tài khoản, họ sẽ tự thấy máy này. Không cần gửi gì thêm.`;
+  }
+
+  async resetPassword(owner: MachineOwner) {
+    if (!confirm(`Đặt lại mật khẩu cho ${owner.phone}? Mật khẩu cũ sẽ ngừng dùng được ngay.`)) return;
+    if (await this.act(`owners/${owner.id}/reset-password`, {})) this.notice.set('Đã đặt lại. Bấm "Chép để gửi" rồi gửi cho chủ máy.');
+  }
+
+  async reissueToken(m: FleetMachine) {
+    if (!confirm(`Kết nối lại "${this.title(m)}"? Chỉ dùng khi máy đang bật mà không gửi được dữ liệu.`)) return;
+    if (await this.act(`machines/${m.id}/approve`, {})) this.notice.set('Máy sẽ tự kết nối lại sau ít phút.');
+  }
+
+  async revoke(m: FleetMachine) {
+    if (!confirm(`Khoá "${this.title(m)}"? Máy sẽ không gửi được dữ liệu và chủ máy không xem được nữa.`)) return;
+    if (await this.act(`machines/${m.id}/revoke`, {})) {
+      this.openId.set('');
+      this.notice.set('Đã khoá máy.');
+    }
+  }
+
+  async reopen(m: FleetMachine) {
+    if (!confirm(`Mở khoá "${this.title(m)}"? Máy sẽ gửi dữ liệu trở lại.`)) return;
+    if (await this.act(`machines/${m.id}/approve`, {})) this.notice.set('Đã mở khoá.');
+  }
+
+  private async act<T>(path: string, body: object): Promise<T | null> {
+    this.busy.set(true);
+    this.error.set('');
+    this.notice.set('');
+    try {
+      const result = await machineApi<T>(`/v1/super/${path}`, this.secret(), body);
+      await this.load();
+      return result;
+    } catch (e) {
+      this.error.set(errorText(e));
+      return null;
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  async copyLogin(owner: MachineOwner) {
+    const text = `Xem sự kiện và ảnh trên máy của bạn: ${location.origin}/may\nĐăng nhập: ${owner.phone}\nMật khẩu: ${owner.initialPassword}\nBạn có thể đổi mật khẩu sau khi đăng nhập.`;
     try {
       await navigator.clipboard.writeText(text);
-      this.notice.set('Đã chép link và mã máy, dán để gửi cho chủ máy.');
+      this.notice.set('Đã chép, dán để gửi cho chủ máy.');
     } catch {
       prompt('Chép nội dung này:', text);
     }

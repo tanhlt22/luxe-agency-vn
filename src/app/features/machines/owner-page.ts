@@ -1,66 +1,131 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MachineEvents } from './machine-events';
-import { ApiError, MachineEvent, MachineSession, OwnedMachine, errorText, formatTime, machineApi } from './machine-api';
+import { ApiError, MachineEvent, MachineSession, OwnedMachine, editionName, errorText, formatTime, machineApi } from './machine-api';
 
-const CODE_KEY = 'pica_machine_code';
+const TOKEN_KEY = 'pica_owner_session';
 
-/** A machine's owner signs in with the machine code and sees only that machine. */
+/** Machine owners sign in with their phone number and see only their own machines. */
 @Component({
   selector: 'app-owner-page',
   imports: [FormsModule, MachineEvents],
   templateUrl: './owner-page.html'
 })
 export class OwnerPage {
-  codeInput = '';
-  code = signal('');
-  machine = signal<OwnedMachine | null>(null);
-  events = signal<MachineEvent[]>([]);
+  phoneInput = '';
+  passwordInput = '';
+  currentPassword = '';
+  newPassword = '';
+
+  token = signal('');
+  phone = signal('');
+  usesInitialPassword = signal(false);
+  machines = signal<OwnedMachine[]>([]);
+  selectedId = signal('');
+  events = signal<MachineEvent[] | null>(null);
+  changingPassword = signal(false);
   loading = signal(false);
   error = signal('');
+  notice = signal('');
+
+  selected = computed(() => this.machines().find(m => m.id === this.selectedId()) ?? null);
 
   readonly formatTime = formatTime;
+  readonly editionName = editionName;
   readonly loadSessions = async (eventId: string): Promise<MachineSession[]> =>
-    (await machineApi<{ sessions: MachineSession[] }>(`/v1/owner/events/${encodeURIComponent(eventId)}/sessions`, this.code())).sessions;
+    (await machineApi<{ sessions: MachineSession[] }>(
+      `/v1/owner/machines/${this.selectedId()}/events/${encodeURIComponent(eventId)}/sessions`, this.token())).sessions;
 
   constructor() {
-    const saved = localStorage.getItem(CODE_KEY);
-    if (saved) this.open(saved);
-  }
-
-  submit() {
-    const code = this.codeInput.replace(/[^a-z0-9]/gi, '').toUpperCase();
-    if (code.length !== 12) {
-      this.error.set('Mã máy gồm 12 chữ và số, dạng XXXX-XXXX-XXXX.');
-      return;
+    const saved = localStorage.getItem(TOKEN_KEY);
+    if (saved) {
+      this.token.set(saved);
+      this.run(() => this.loadMachines());
     }
-    this.open(code);
   }
 
-  async open(code: string) {
+  login() {
+    return this.run(async () => {
+      const { token } = await machineApi<{ token: string }>('/v1/owner/login', '', { phone: this.phoneInput, password: this.passwordInput });
+      this.useToken(token);
+      this.passwordInput = '';
+      await this.loadMachines();
+    });
+  }
+
+  refresh() {
+    return this.run(() => this.loadMachines());
+  }
+
+  select(id: string) {
+    return this.run(() => this.loadEvents(id));
+  }
+
+  changePassword() {
+    return this.run(async () => {
+      const { token } = await machineApi<{ token: string }>('/v1/owner/password', this.token(), { current: this.currentPassword, new: this.newPassword });
+      this.useToken(token);
+      this.usesInitialPassword.set(false);
+      this.togglePasswordForm(false);
+      this.notice.set('Đã đổi mật khẩu.');
+    });
+  }
+
+  togglePasswordForm(open: boolean) {
+    this.currentPassword = '';
+    this.newPassword = '';
+    this.error.set('');
+    this.changingPassword.set(open);
+  }
+
+  logout() {
+    machineApi('/v1/owner/logout', this.token(), {}).catch(() => {});
+    this.forget();
+  }
+
+  private forget() {
+    localStorage.removeItem(TOKEN_KEY);
+    this.token.set('');
+    this.machines.set([]);
+    this.selectedId.set('');
+    this.events.set(null);
+    this.togglePasswordForm(false);
+    this.notice.set('');
+  }
+
+  private useToken(token: string) {
+    this.token.set(token);
+    localStorage.setItem(TOKEN_KEY, token);
+  }
+
+  private async loadMachines() {
+    const data = await machineApi<{ phone: string; usesInitialPassword: boolean; machines: OwnedMachine[] }>('/v1/owner/machines', this.token());
+    this.phone.set(data.phone);
+    this.usesInitialPassword.set(data.usesInitialPassword);
+    this.machines.set(data.machines);
+    const id = (this.selected() ?? data.machines[0])?.id;
+    if (id) await this.loadEvents(id);
+  }
+
+  private async loadEvents(id: string) {
+    if (id !== this.selectedId()) this.events.set(null);
+    this.selectedId.set(id);
+    const { events } = await machineApi<{ events: MachineEvent[] }>(`/v1/owner/machines/${id}/events`, this.token());
+    if (this.selectedId() === id) this.events.set(events);
+  }
+
+  private async run(work: () => Promise<void>) {
     this.loading.set(true);
     this.error.set('');
+    this.notice.set('');
     try {
-      const data = await machineApi<{ machine: OwnedMachine; events: MachineEvent[] }>('/v1/owner/machine', code);
-      this.code.set(code);
-      this.machine.set(data.machine);
-      this.events.set(data.events);
-      this.codeInput = '';
-      localStorage.setItem(CODE_KEY, code);
+      await work();
     } catch (e) {
-      // Keep the saved code through network trouble; drop it only when it is refused.
-      if (e instanceof ApiError && e.status === 401) this.leave();
+      // Network trouble keeps the session; only a refusal ends it.
+      if (e instanceof ApiError && e.status === 401 && this.token()) this.forget();
       this.error.set(errorText(e));
     } finally {
       this.loading.set(false);
     }
-  }
-
-  leave() {
-    localStorage.removeItem(CODE_KEY);
-    this.code.set('');
-    this.machine.set(null);
-    this.events.set([]);
-    this.error.set('');
   }
 }

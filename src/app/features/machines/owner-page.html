@@ -1,38 +1,76 @@
 <div class="min-h-screen bg-[#FBF7F6] px-4 py-8 md:py-12">
-  @if (machine(); as m) {
-    <div class="max-w-4xl mx-auto">
-      <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
-        <div>
-          <h1 class="text-2xl font-serif font-semibold text-[#814C53]">{{ m.name }}</h1>
-          <p class="mt-1 text-sm text-[#6b5a5d]">
-            {{ m.liveStatus === 'OFFLINE' ? 'Máy đang tắt hoặc mất mạng' : 'Máy đang hoạt động' }},
-            cập nhật lần cuối: {{ formatTime(m.lastHeartbeatAt) }}
-          </p>
-        </div>
-        <div class="flex gap-2 text-sm">
-          <button type="button" (click)="open(code())" [disabled]="loading()" class="px-3 py-2 rounded-lg border border-[#B76E79]/40 bg-white text-[#814C53] cursor-pointer disabled:opacity-60">
-            {{ loading() ? 'Đang tải...' : 'Làm mới' }}
-          </button>
-          <button type="button" (click)="leave()" class="px-3 py-2 rounded-lg border border-[#B76E79]/40 bg-white text-[#814C53] cursor-pointer">Đổi máy</button>
-        </div>
-      </div>
-      @if (error()) { <p role="alert" class="mb-4 p-3 rounded-lg bg-red-50 text-sm text-red-700">{{ error() }}</p> }
-      <section class="bg-white rounded-2xl border border-[#B76E79]/20 px-4 md:px-6 py-4">
-        <h2 class="font-semibold text-[#2D2D2D]">Sự kiện ({{ events().length }})</h2>
-        <app-machine-events [events]="events()" [loadSessions]="loadSessions" />
-      </section>
-    </div>
-  } @else {
-    <form (ngSubmit)="submit()" class="max-w-md mx-auto mt-[10vh] bg-white rounded-2xl border border-[#B76E79]/20 p-6 md:p-8">
-      <h1 class="text-2xl font-serif font-semibold text-[#814C53]">Xem máy của bạn</h1>
-      <p class="mt-2 mb-6 text-sm text-[#6b5a5d]">Nhập mã máy được cấp để xem các sự kiện và ảnh đã chụp trên máy.</p>
-      <label for="machine-code" class="block mb-2 text-sm font-semibold text-[#2D2D2D]">Mã máy</label>
-      <input id="machine-code" name="code" [(ngModel)]="codeInput" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX"
-             class="w-full px-4 py-3 rounded-lg border border-[#B76E79]/40 font-mono text-lg uppercase focus:outline-2 focus:outline-[#814C53]" />
+  @if (!token()) {
+    <form (ngSubmit)="login()" class="max-w-md mx-auto mt-[8vh] bg-white rounded-2xl border border-[#B76E79]/20 p-6 md:p-8">
+      <h1 class="text-2xl font-serif font-semibold text-[#814C53]">Máy của bạn</h1>
+      <p class="mt-2 mb-6 text-sm text-[#6b5a5d]">Đăng nhập để xem sự kiện, ảnh và link trên máy của bạn.</p>
+      <label for="owner-phone" class="block mb-2 text-sm font-semibold text-[#2D2D2D]">Số điện thoại</label>
+      <input id="owner-phone" name="phone" type="tel" [(ngModel)]="phoneInput" autocomplete="username" required
+             class="w-full px-4 py-3 rounded-lg border border-[#B76E79]/40 focus:outline-2 focus:outline-[#814C53]" />
+      <label for="owner-password" class="block mt-4 mb-2 text-sm font-semibold text-[#2D2D2D]">Mật khẩu</label>
+      <input id="owner-password" name="password" type="password" [(ngModel)]="passwordInput" autocomplete="current-password" required
+             class="w-full px-4 py-3 rounded-lg border border-[#B76E79]/40 focus:outline-2 focus:outline-[#814C53]" />
       @if (error()) { <p role="alert" class="mt-3 text-sm text-red-700">{{ error() }}</p> }
       <button type="submit" [disabled]="loading()" class="mt-5 w-full py-3 rounded-lg bg-[#814C53] text-white font-semibold cursor-pointer hover:bg-[#6d3f46] disabled:opacity-60">
-        {{ loading() ? 'Đang kiểm tra...' : 'Xem máy' }}
+        {{ loading() ? 'Đang kiểm tra...' : 'Đăng nhập' }}
       </button>
+      <p class="mt-4 text-sm text-[#6b5a5d]">Quên mật khẩu? Liên hệ nơi cung cấp máy để đặt lại.</p>
     </form>
+  } @else {
+    <div class="max-w-4xl mx-auto">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <div>
+          <h1 class="text-2xl font-serif font-semibold text-[#814C53]">Máy của bạn</h1>
+          <p class="text-sm text-[#6b5a5d]">{{ phone() }}</p>
+        </div>
+        <div class="flex flex-wrap gap-x-5 text-sm font-semibold text-[#814C53]">
+          <button type="button" (click)="refresh()" [disabled]="loading()" class="py-2 cursor-pointer hover:underline disabled:opacity-60">{{ loading() ? 'Đang tải...' : 'Làm mới' }}</button>
+          <button type="button" (click)="togglePasswordForm(!changingPassword())" class="py-2 cursor-pointer hover:underline">Đổi mật khẩu</button>
+          <button type="button" (click)="logout()" class="py-2 cursor-pointer hover:underline">Đăng xuất</button>
+        </div>
+      </div>
+
+      <div aria-live="polite">
+        @if (error()) { <p class="mb-4 p-3 rounded-lg bg-red-50 text-sm text-red-700">{{ error() }}</p> }
+        @if (notice()) { <p class="mb-4 p-3 rounded-lg bg-emerald-50 text-sm text-emerald-800">{{ notice() }}</p> }
+      </div>
+
+      @if (changingPassword()) {
+        <form (ngSubmit)="changePassword()" class="mb-6 bg-white rounded-2xl border border-[#B76E79]/20 p-4 md:p-6 flex flex-wrap items-end gap-3">
+          <input type="text" name="username" [value]="phone()" autocomplete="username" class="hidden" readonly />
+          <label class="flex-1 min-w-[200px] text-sm text-[#6b5a5d]">Mật khẩu hiện tại
+            <input name="current" type="password" [(ngModel)]="currentPassword" autocomplete="current-password" required class="block mt-1 w-full px-3 py-2.5 rounded-lg border border-[#B76E79]/40 text-[#2D2D2D]" />
+          </label>
+          <label class="flex-1 min-w-[200px] text-sm text-[#6b5a5d]">Mật khẩu mới (từ 8 ký tự)
+            <input name="new" type="password" [(ngModel)]="newPassword" autocomplete="new-password" minlength="8" required class="block mt-1 w-full px-3 py-2.5 rounded-lg border border-[#B76E79]/40 text-[#2D2D2D]" />
+          </label>
+          <button type="submit" [disabled]="loading()" class="px-5 py-2.5 rounded-lg bg-[#814C53] text-white font-semibold cursor-pointer hover:bg-[#6d3f46] disabled:opacity-60">Lưu</button>
+        </form>
+      } @else if (usesInitialPassword()) {
+        <p class="mb-6 p-3 rounded-lg bg-amber-50 text-sm text-[#2D2D2D]">
+          Bạn đang dùng mật khẩu mặc định.
+          <button type="button" (click)="togglePasswordForm(true)" class="font-semibold text-[#814C53] underline cursor-pointer">Đổi sang mật khẩu của bạn</button>
+        </p>
+      }
+
+      @if (machines().length > 1) {
+        <div class="mb-4 flex flex-wrap gap-2">
+          @for (m of machines(); track m.id) {
+            <button type="button" (click)="select(m.id)" [attr.aria-pressed]="selectedId() === m.id"
+                    [class]="selectedId() === m.id ? 'px-4 py-2 rounded-lg text-sm font-semibold cursor-pointer bg-[#814C53] text-white' : 'px-4 py-2 rounded-lg text-sm font-semibold cursor-pointer bg-white border border-[#B76E79]/40 text-[#814C53]'">{{ m.name }}</button>
+          }
+        </div>
+      }
+
+      @if (selected(); as m) {
+        <section class="bg-white rounded-2xl border border-[#B76E79]/20 px-4 md:px-6 py-4">
+          <h2 class="text-lg font-semibold text-[#2D2D2D]">{{ m.name }}</h2>
+          <p class="mb-2 text-sm text-[#6b5a5d]">Bản {{ editionName(m.edition) }}, {{ m.liveStatus === 'OFFLINE' ? 'đang tắt' : 'đang hoạt động' }}, cập nhật {{ formatTime(m.lastHeartbeatAt) }}</p>
+          @if (events(); as list) { <app-machine-events [events]="list" [loadSessions]="loadSessions" /> }
+          @else if (loading()) { <p class="py-3 text-sm text-[#6b5a5d]">Đang tải sự kiện...</p> }
+        </section>
+      } @else if (!loading() && !error()) {
+        <p class="bg-white rounded-2xl border border-[#B76E79]/20 p-6 text-sm text-[#6b5a5d]">Tài khoản này chưa có máy nào. Liên hệ nơi cung cấp máy để được gắn máy.</p>
+      }
+    </div>
   }
 </div>
