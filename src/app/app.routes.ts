@@ -20,5 +20,7 @@ export const routes: Routes = [
   { path: 'selfbooth', redirectTo: '', pathMatch: 'full' },
   { path: 'selfbooth/compose', redirectTo: '', pathMatch: 'full' },
   { path: 'selfbooth/**', redirectTo: '', pathMatch: 'full' },
-  { path: 'admin', component: SelfBoothAdminComponent }
+  { path: 'admin', component: SelfBoothAdminComponent },
+  { path: 'may', loadComponent: () => import('./features/machines/owner-page').then(m => m.OwnerPage) },
+  { path: 'superadmin', loadComponent: () => import('./features/machines/super-admin-page').then(m => m.SuperAdminPage) }
 ];

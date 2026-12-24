@@ -1,0 +1,65 @@
+@if (events().length === 0) {
+  <p class="py-6 text-sm text-[#6b5a5d]">Máy này chưa gửi sự kiện nào về.</p>
+}
+<ul class="divide-y divide-[#B76E79]/15">
+  @for (e of events(); track e.id) {
+    <li class="py-3">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <button type="button" (click)="toggle(e.id)" [attr.aria-expanded]="openId() === e.id"
+                class="flex-1 min-w-[180px] text-left cursor-pointer rounded-lg focus-visible:outline-2 focus-visible:outline-[#814C53]">
+          <span class="block font-semibold text-[#2D2D2D]">{{ e.name }}</span>
+          <span class="block text-sm text-[#6b5a5d]">
+            {{ e.sessionCount }} phiên chụp, gần nhất: {{ formatTime(e.lastSessionAt) }}
+          </span>
+        </button>
+        <div class="flex gap-2 text-sm">
+          <button type="button" (click)="toggle(e.id)" class="px-3 py-2 rounded-lg bg-[#814C53] text-white cursor-pointer hover:bg-[#6d3f46]">
+            {{ openId() === e.id ? 'Thu lại' : 'Xem ảnh' }}
+          </button>
+          <button type="button" (click)="copy(e.url)" class="px-3 py-2 rounded-lg border border-[#B76E79]/40 text-[#814C53] cursor-pointer hover:bg-[#B76E79]/10">
+            {{ copied() === e.url ? 'Đã chép' : 'Chép link' }}
+          </button>
+          <a [href]="e.url" target="_blank" rel="noopener" class="px-3 py-2 rounded-lg border border-[#B76E79]/40 text-[#814C53] hover:bg-[#B76E79]/10">Mở trang</a>
+        </div>
+      </div>
+
+      @if (openId() === e.id) {
+        <div class="mt-4" aria-live="polite">
+          @if (loading()) {
+            <p class="text-sm text-[#6b5a5d]">Đang tải ảnh...</p>
+          } @else if (error()) {
+            <p class="text-sm text-red-700">{{ error() }}</p>
+          } @else if (sessions().length === 0) {
+            <p class="text-sm text-[#6b5a5d]">Sự kiện này chưa có phiên chụp nào.</p>
+          } @else {
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+              @for (s of sessions().slice(0, shown()); track s.id) {
+                <div>
+                  <a [href]="s.url" target="_blank" rel="noopener"
+                     class="flex items-center justify-center aspect-[2/3] rounded-lg overflow-hidden bg-[#F4ECEC] text-center text-xs text-[#6b5a5d]">
+                    @if (photoUrl(s); as url) {
+                      @if (!brokenPhotos().has(s.id)) {
+                        <img [src]="url" loading="lazy" (error)="photoFailed(s.id)" [alt]="'Ảnh chụp lúc ' + formatTime(s.createdAt)" class="w-full h-full object-contain" />
+                      } @else { <span class="p-3">Không tải được ảnh, bấm để mở trang ảnh</span> }
+                    } @else { <span class="p-3">Chưa có ảnh in, bấm để mở trang ảnh</span> }
+                  </a>
+                  <div class="mt-1.5 flex items-center justify-between gap-2 text-xs text-[#6b5a5d]">
+                    <span>{{ formatTime(s.createdAt) }}</span>
+                    <button type="button" (click)="copy(s.url)" class="py-1.5 font-semibold text-[#814C53] underline cursor-pointer">
+                      {{ copied() === s.url ? 'Đã chép' : 'Chép link' }}
+                    </button>
+                  </div>
+                </div>
+              }
+            </div>
+            @if (sessions().length > shown()) {
+              <button type="button" (click)="showMore()" class="mt-4 px-4 py-2 rounded-lg border border-[#B76E79]/40 text-sm text-[#814C53] cursor-pointer hover:bg-[#B76E79]/10">
+                Xem thêm (còn {{ sessions().length - shown() }})
+              </button>
+            }
+          }
+        </div>
+      }
+    </li>
+  }
+</ul>

@@ -17,14 +17,19 @@ export class App {
   protected showFooter = signal(true);
 
   constructor(private router: Router) {
+    // Trước khi điều hướng xong, để header không nháy lên ở trang xem ảnh
+    this.syncShell(window.location.pathname);
     this.router.events.pipe(
       filter(e => e instanceof NavigationEnd)
     ).subscribe((e: any) => {
-      const isEventPage = e.url.startsWith('/event/');
-      
-      // Trang sự kiện: Hiện Header để điều hướng, Ẩn Footer để tối ưu giao diện xem ảnh
-      this.showHeader.set(true);
-      this.showFooter.set(!isEventPage);
+      this.syncShell(e.urlAfterRedirects || e.url);
     });
+  }
+
+  /** Khách xem ảnh và chủ máy không thấy menu dẫn vào web chính. */
+  private syncShell(url: string) {
+    const standalone = /^\/(event|may|superadmin)(\/|\?|#|$)/.test(url);
+    this.showHeader.set(!standalone);
+    this.showFooter.set(!standalone);
   }
 }
