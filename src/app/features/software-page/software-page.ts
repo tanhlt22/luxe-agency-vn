@@ -48,7 +48,7 @@ interface TechLimitation {
   recommendation: string;
 }
 
-const DEFAULT_SOFTWARE_VERSION = 'v1.0.108';
+const DEFAULT_SOFTWARE_VERSION = 'v1.0.112';
 const DEFAULT_RELEASE_DATE = '24/12/2026';
 
 type EditionKey = 'event' | 'booth' | 'booth-vintage';
@@ -67,8 +67,8 @@ interface EditionConfig {
 }
 
 // Pica Photobox is shipped as Event + two Booth channels (Base=stable, Vintage=beta).
-// All cards pin their exact GitHub Release installer URLs so Base (v1.0.107) and
-// Vintage (v1.0.108) never swap links when sharing the pica-booth product code.
+// All cards pin their exact GitHub Release installer URLs so Base (v1.0.112) and
+// Vintage (v1.0.111) never swap links when sharing the pica-booth product code.
 const EDITION_CONFIGS: EditionConfig[] = [
   {
     key: 'event',
@@ -81,11 +81,11 @@ const EDITION_CONFIGS: EditionConfig[] = [
       'Điều khiển từ xa bằng điện thoại, in ảnh tự động, QR Gallery',
       'AI làm đẹp, bộ lọc 3D LUT, ảnh thẻ (.NET 10)',
     ],
-    defaultVersion: 'v1.0.100',
+    defaultVersion: 'v1.0.103',
     skipApiLookup: true,
     fallback: {
       size: '743.6 MB',
-      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-event-v1.0.100/PicaPhotobox-Event-Setup-v1.0.100.exe',
+      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-event-v1.0.103/PicaPhotobox-Event-Setup-v1.0.103.exe',
     },
   },
   {
@@ -99,11 +99,11 @@ const EDITION_CONFIGS: EditionConfig[] = [
       'Chế độ Phòng chụp, Self-Booth, thanh toán QR / voucher',
       'Hỗ trợ máy ảnh Canon, Sony, Nikon, Fuji; gửi ảnh lên Drive tiếp tục khi rớt mạng',
     ],
-    defaultVersion: 'v1.0.107',
+    defaultVersion: 'v1.0.112',
     skipApiLookup: true,
     fallback: {
       size: '687.8 MB',
-      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-booth-v1.0.107/PicaPhotobox-Booth-Setup-v1.0.107.exe',
+      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-booth-v1.0.112/PicaPhotobox-Booth-Setup-v1.0.112.exe',
     },
   },
   {
@@ -117,11 +117,11 @@ const EDITION_CONFIGS: EditionConfig[] = [
       'Giao diện Vintage tối ưu cảm ứng, thanh zoom gọn sắc nét',
       'Hỗ trợ máy ảnh Canon, Sony, Nikon, Fuji; gửi ảnh lên Drive tiếp tục khi rớt mạng',
     ],
-    defaultVersion: 'v1.0.108',
+    defaultVersion: 'v1.0.111',
     skipApiLookup: true,
     fallback: {
       size: '688.7 MB',
-      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-booth-v1.0.108/PicaPhotobox-Booth-Setup-v1.0.108.exe',
+      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-booth-v1.0.111/PicaPhotobox-Booth-Setup-v1.0.111.exe',
     },
   },
 ];
@@ -380,10 +380,24 @@ export class SoftwarePage implements OnInit {
 
   releaseUpdates: ReleaseUpdate[] = [
     {
-      version: 'v1.0.100 / v1.0.107 / v1.0.108',
+      version: 'v1.0.103 / v1.0.112 / v1.0.111',
       releaseDate: '24/12/2026',
       isLatest: true,
       tagText: 'Bản mới nhất',
+      summary: 'Sửa lỗi chụp với máy ảnh Nikon cho cả Sự kiện (v1.0.103), Quán Base (v1.0.112) và Quán Vintage (v1.0.111); bản Sự kiện hiện lại ảnh nền màn hình chờ.',
+      downloadSize: 'Event 743.6 MB (v1.0.103) • Booth Base 687.8 MB (v1.0.112) • Booth Vintage 688.7 MB (v1.0.111)',
+      changes: [
+        { category: 'fixed', label: 'Chụp bằng máy Nikon', text: 'Sửa lỗi máy đã chụp nhưng phần mềm báo không có ảnh; tự chụp lại khi trượt nét; hình trực tiếp hiện lại nhanh hơn sau khi chụp.' },
+        { category: 'fixed', label: 'Hình trực tiếp sau khi chụp', text: 'Chỉ bắt đầu đếm ảnh kế tiếp khi đã có hình mới, không còn treo hình cũ trong lúc đếm.' },
+        { category: 'fixed', label: 'Thông số máy ảnh', text: 'Luôn hiện đủ ISO, tốc độ, khẩu độ và nhắc vặn núm sang M khi máy đang khóa thông số.' },
+        { category: 'fixed', label: 'Ảnh nền màn hình chờ (bản Sự kiện)', text: 'Ảnh nền hiện cả khi đang bật hình máy ảnh; ảnh chụp dọc không còn bị nằm ngang.' },
+      ],
+    },
+    {
+      version: 'v1.0.100 / v1.0.107 / v1.0.108',
+      releaseDate: '24/12/2026',
+      isLatest: false,
+      tagText: 'Bản trước',
       summary: 'Bản mới cho cả Sự kiện (v1.0.100), Quán Base (v1.0.107) và Quán Vintage (v1.0.108): giao diện chạy native hoàn toàn, hỗ trợ đủ bốn hãng máy ảnh và sửa nhiều lỗi khi chụp, xem lại.',
       downloadSize: 'Event 743.6 MB (v1.0.100) • Booth Base 687.8 MB (v1.0.107) • Booth Vintage 688.7 MB (v1.0.108)',
       changes: [
