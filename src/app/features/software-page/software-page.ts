@@ -48,7 +48,7 @@ interface TechLimitation {
   recommendation: string;
 }
 
-const DEFAULT_SOFTWARE_VERSION = 'v1.0.116';
+const DEFAULT_SOFTWARE_VERSION = 'v1.0.119';
 const DEFAULT_RELEASE_DATE = '26/12/2026';
 
 type EditionKey = 'event' | 'booth' | 'booth-vintage';
@@ -67,8 +67,8 @@ interface EditionConfig {
 }
 
 // Pica Photobox is shipped as Event + two Booth channels (Base=stable, Vintage=beta).
-// All cards pin their exact GitHub Release installer URLs so Base (v1.0.116) and
-// Vintage (v1.0.115) never swap links when sharing the pica-booth product code.
+// All cards pin their exact GitHub Release installer URLs so Base (v1.0.119) and
+// Vintage (v1.0.118) never swap links when sharing the pica-booth product code.
 const EDITION_CONFIGS: EditionConfig[] = [
   {
     key: 'event',
@@ -81,11 +81,11 @@ const EDITION_CONFIGS: EditionConfig[] = [
       'Điều khiển từ xa bằng điện thoại, in ảnh tự động, QR Gallery',
       'AI làm đẹp, bộ lọc 3D LUT, ảnh thẻ (.NET 10)',
     ],
-    defaultVersion: 'v1.0.105',
+    defaultVersion: 'v1.0.106',
     skipApiLookup: true,
     fallback: {
-      size: '743.6 MB',
-      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-event-v1.0.105/PicaPhotobox-Event-Setup-v1.0.105.exe',
+      size: '628.1 MB',
+      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-event-v1.0.106/PicaPhotobox-Event-Setup-v1.0.106.exe',
     },
   },
   {
@@ -99,11 +99,11 @@ const EDITION_CONFIGS: EditionConfig[] = [
       'Chế độ Phòng chụp, Self-Booth, thanh toán QR / voucher',
       'Hỗ trợ máy ảnh Canon, Sony, Nikon, Fuji; gửi ảnh lên Drive tiếp tục khi rớt mạng',
     ],
-    defaultVersion: 'v1.0.116',
+    defaultVersion: 'v1.0.119',
     skipApiLookup: true,
     fallback: {
-      size: '687.9 MB',
-      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-booth-v1.0.116/PicaPhotobox-Booth-Setup-v1.0.116.exe',
+      size: '687.8 MB',
+      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-booth-v1.0.119/PicaPhotobox-Booth-Setup-v1.0.119.exe',
     },
   },
   {
@@ -117,11 +117,11 @@ const EDITION_CONFIGS: EditionConfig[] = [
       'Giao diện Vintage tối ưu cảm ứng, thanh zoom gọn sắc nét',
       'Hỗ trợ máy ảnh Canon, Sony, Nikon, Fuji; gửi ảnh lên Drive tiếp tục khi rớt mạng',
     ],
-    defaultVersion: 'v1.0.115',
+    defaultVersion: 'v1.0.118',
     skipApiLookup: true,
     fallback: {
-      size: '688.6 MB',
-      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-booth-v1.0.115/PicaPhotobox-Booth-Setup-v1.0.115.exe',
+      size: '688.7 MB',
+      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-booth-v1.0.118/PicaPhotobox-Booth-Setup-v1.0.118.exe',
     },
   },
 ];
@@ -380,10 +380,23 @@ export class SoftwarePage implements OnInit {
 
   releaseUpdates: ReleaseUpdate[] = [
     {
-      version: 'v1.0.105 / v1.0.116 / v1.0.115',
+      version: 'v1.0.106 / v1.0.119 / v1.0.118',
       releaseDate: '26/12/2026',
       isLatest: true,
       tagText: 'Bản mới nhất',
+      summary: 'Sửa lỗi phiên chụp bị kẹt, không đẩy được ảnh lên Drive khi máy chậm. Áp dụng cho cả Sự kiện (v1.0.106), Quán Base (v1.0.119) và Quán Vintage (v1.0.118).',
+      downloadSize: 'Event 628.1 MB (v1.0.106) • Booth Base 687.8 MB (v1.0.119) • Booth Vintage 688.7 MB (v1.0.118)',
+      changes: [
+        { category: 'fixed', label: 'Ảnh kẹt không lên Drive', text: 'Khi máy bận lúc lưu ảnh ghép, phần mềm tự lưu lại thay vì để phiên chụp bị kẹt.' },
+        { category: 'new', label: 'Tự cứu phiên cũ', text: 'Phiên đã ghép xong nhưng bị kẹt từ trước được tự hoàn tất và đẩy bù lên Drive, không tự in lại.' },
+        { category: 'improved', label: 'Bộ cài bản Sự kiện', text: 'Nhẹ hơn khoảng 115 MB.' },
+      ],
+    },
+    {
+      version: 'v1.0.105 / v1.0.116 / v1.0.115',
+      releaseDate: '26/12/2026',
+      isLatest: false,
+      tagText: 'Bản trước',
       summary: 'Làm đẹp đúng hơn khi khách che miệng, hết vệt màu lạ trên da, thêm kiểu làm mịn nhẹ cho máy yếu. Áp dụng cho cả Sự kiện (v1.0.105), Quán Base (v1.0.116) và Quán Vintage (v1.0.115).',
       downloadSize: 'Event 743.6 MB (v1.0.105) • Booth Base 687.9 MB (v1.0.116) • Booth Vintage 688.6 MB (v1.0.115)',
       changes: [
