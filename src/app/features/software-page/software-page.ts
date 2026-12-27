@@ -48,10 +48,10 @@ interface TechLimitation {
   recommendation: string;
 }
 
-const DEFAULT_SOFTWARE_VERSION = 'v1.0.119';
-const DEFAULT_RELEASE_DATE = '26/12/2026';
+const DEFAULT_SOFTWARE_VERSION = 'v1.0.121';
+const DEFAULT_RELEASE_DATE = '27/12/2026';
 
-type EditionKey = 'event' | 'booth' | 'booth-vintage';
+type EditionKey = 'event' | 'booth' | 'booth-vintage' | 'trione';
 
 interface EditionConfig {
   key: EditionKey;
@@ -62,11 +62,13 @@ interface EditionConfig {
   description: string;
   highlights: string[];
   defaultVersion: string;
+  publishedOn?: string;
   skipApiLookup?: boolean;
   fallback: { size: string; url: string };
 }
 
-// Pica Photobox is shipped as Event + two Booth channels (Base=stable, Vintage=beta).
+// Pica Photobox is shipped as Event + two Booth channels (Base=stable, Vintage=beta),
+// plus TriOne, a separate product (pica-trione) that uses Booth licence keys.
 // All cards pin their exact GitHub Release installer URLs so Base (v1.0.119) and
 // Vintage (v1.0.118) never swap links when sharing the pica-booth product code.
 const EDITION_CONFIGS: EditionConfig[] = [
@@ -124,6 +126,25 @@ const EDITION_CONFIGS: EditionConfig[] = [
       url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-booth-v1.0.118/PicaPhotobox-Booth-Setup-v1.0.118.exe',
     },
   },
+  {
+    key: 'trione',
+    product: 'pica-trione',
+    label: 'TriOne',
+    title: 'Pica Photobox TriOne',
+    description: 'Bản phòng chụp giao diện TriOne nền hồng cam, luồng chụp từng bước; cài đặt, dữ liệu và kênh cập nhật tách riêng khỏi 2 bản Quán.',
+    highlights: [
+      'Kênh cập nhật riêng, cài song song với bản Quán (mỗi lúc mở một bản)',
+      'Dùng mã bản quyền Phòng chụp, không cần mã mới',
+      'Đang dùng TriOne cũ (1.0.117 / 1.0.120): cài bộ này, không bấm Cập nhật trên bản cũ',
+    ],
+    defaultVersion: 'v1.0.121',
+    publishedOn: '27/12/2026',
+    skipApiLookup: true,
+    fallback: {
+      size: '628.0 MB',
+      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-trione-v1.0.121/PicaPhotobox-TriOne-Setup-v1.0.121.exe',
+    },
+  },
 ];
 
 interface EditionDownload extends EditionConfig {
@@ -156,7 +177,7 @@ export class SoftwarePage implements OnInit {
   readonly editions: EditionDownload[] = EDITION_CONFIGS.map((config) => ({
     ...config,
     version: signal(config.defaultVersion),
-    releaseDate: signal(DEFAULT_RELEASE_DATE),
+    releaseDate: signal(config.publishedOn ?? '26/12/2026'),
     fileSize: signal(config.fallback.size),
     downloadUrl: signal(config.fallback.url),
   }));
@@ -380,10 +401,22 @@ export class SoftwarePage implements OnInit {
 
   releaseUpdates: ReleaseUpdate[] = [
     {
-      version: 'v1.0.106 / v1.0.119 / v1.0.118',
-      releaseDate: '26/12/2026',
+      version: 'v1.0.121 (TriOne)',
+      releaseDate: '27/12/2026',
       isLatest: true,
       tagText: 'Bản mới nhất',
+      summary: 'TriOne trở thành bản riêng: thư mục cài, dữ liệu và kênh cập nhật tách khỏi bản Quán.',
+      downloadSize: 'TriOne 628.0 MB (v1.0.121)',
+      changes: [
+        { category: 'new', label: 'Kênh cập nhật riêng', text: 'Bản TriOne chỉ nhận bản cập nhật của TriOne.' },
+        { category: 'improved', label: 'Cài lần đầu', text: 'Bản mới bắt đầu với cài đặt trống: nhập lại mã bản quyền Phòng chụp và cài đặt quán.' },
+      ],
+    },
+    {
+      version: 'v1.0.106 / v1.0.119 / v1.0.118',
+      releaseDate: '26/12/2026',
+      isLatest: false,
+      tagText: 'Sự kiện và Quán',
       summary: 'Sửa lỗi phiên chụp bị kẹt, không đẩy được ảnh lên Drive khi máy chậm. Áp dụng cho cả Sự kiện (v1.0.106), Quán Base (v1.0.119) và Quán Vintage (v1.0.118).',
       downloadSize: 'Event 628.1 MB (v1.0.106) • Booth Base 687.8 MB (v1.0.119) • Booth Vintage 688.7 MB (v1.0.118)',
       changes: [
