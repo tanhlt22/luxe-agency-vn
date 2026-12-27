@@ -83,11 +83,12 @@ const EDITION_CONFIGS: EditionConfig[] = [
       'Điều khiển từ xa bằng điện thoại, in ảnh tự động, QR Gallery',
       'AI làm đẹp, bộ lọc 3D LUT, ảnh thẻ (.NET 10)',
     ],
-    defaultVersion: 'v1.0.106',
+    defaultVersion: 'v1.0.107',
+    publishedOn: '27/12/2026',
     skipApiLookup: true,
     fallback: {
       size: '628.1 MB',
-      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-event-v1.0.106/PicaPhotobox-Event-Setup-v1.0.106.exe',
+      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-event-v1.0.107/PicaPhotobox-Event-Setup-v1.0.107.exe',
     },
   },
   {
@@ -401,10 +402,24 @@ export class SoftwarePage implements OnInit {
 
   releaseUpdates: ReleaseUpdate[] = [
     {
-      version: 'v1.0.121 (TriOne)',
+      version: 'v1.0.107 (Sự kiện)',
       releaseDate: '27/12/2026',
       isLatest: true,
       tagText: 'Bản mới nhất',
+      summary: 'Sửa màn chờ không hiện hình máy ảnh, nút X khi chụp lại và ảnh kéo chỉnh không vào bản in. Chỉ áp dụng cho bản Sự kiện.',
+      downloadSize: 'Event 628.1 MB (v1.0.107)',
+      changes: [
+        { category: 'fixed', label: 'Hình máy ảnh ở màn chờ', text: 'Bật "Hiện hình máy ảnh" là hiện, kể cả khi sự kiện có ảnh nền. Muốn hiện ảnh nền thì tắt công tắc này.' },
+        { category: 'fixed', label: 'Nút X khi chụp', text: 'Bấm là phản hồi ngay, không còn đứng im.' },
+        { category: 'fixed', label: 'Chụp lại', text: 'Chụp lại một ảnh không làm tăng số ảnh phải chụp.' },
+        { category: 'fixed', label: 'Kéo, phóng ảnh trong khung', text: 'Ảnh in và ảnh cuối giữ đúng vị trí khách đã chỉnh.' },
+      ],
+    },
+    {
+      version: 'v1.0.121 (TriOne)',
+      releaseDate: '27/12/2026',
+      isLatest: false,
+      tagText: 'Bản TriOne',
       summary: 'TriOne trở thành bản riêng: thư mục cài, dữ liệu và kênh cập nhật tách khỏi bản Quán.',
       downloadSize: 'TriOne 628.0 MB (v1.0.121)',
       changes: [
