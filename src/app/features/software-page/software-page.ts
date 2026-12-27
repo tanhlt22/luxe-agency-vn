@@ -83,12 +83,12 @@ const EDITION_CONFIGS: EditionConfig[] = [
       'Điều khiển từ xa bằng điện thoại, in ảnh tự động, QR Gallery',
       'AI làm đẹp, bộ lọc 3D LUT, ảnh thẻ (.NET 10)',
     ],
-    defaultVersion: 'v1.0.107',
+    defaultVersion: 'v1.0.108',
     publishedOn: '27/12/2026',
     skipApiLookup: true,
     fallback: {
       size: '628.1 MB',
-      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-event-v1.0.107/PicaPhotobox-Event-Setup-v1.0.107.exe',
+      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-event-v1.0.108/PicaPhotobox-Event-Setup-v1.0.108.exe',
     },
   },
   {
@@ -402,10 +402,23 @@ export class SoftwarePage implements OnInit {
 
   releaseUpdates: ReleaseUpdate[] = [
     {
-      version: 'v1.0.107 (Sự kiện)',
+      version: 'v1.0.108 (Sự kiện)',
       releaseDate: '27/12/2026',
       isLatest: true,
       tagText: 'Bản mới nhất',
+      summary: 'Nút X khi chụp không còn lặp, hiện lại ảnh nhỏ các tấm đã chụp, vòng đếm ngược mới. Chỉ áp dụng cho bản Sự kiện.',
+      downloadSize: 'Event 628.1 MB (v1.0.108)',
+      changes: [
+        { category: 'fixed', label: 'Nút X khi chụp', text: 'Không còn chụp đi chụp lại không dừng. Mỗi ảnh chụp lại tối đa 2 lần.' },
+        { category: 'new', label: 'Ảnh nhỏ khi đang chụp', text: 'Các tấm đã chụp hiện nhỏ ở mép dưới màn hình.' },
+        { category: 'improved', label: 'Đếm ngược', text: 'Chỉ còn số và viền chạy một vòng mỗi giây, không che tối hình máy ảnh.' },
+      ],
+    },
+    {
+      version: 'v1.0.107 (Sự kiện)',
+      releaseDate: '27/12/2026',
+      isLatest: false,
+      tagText: 'Bản trước',
       summary: 'Sửa màn chờ không hiện hình máy ảnh, nút X khi chụp lại và ảnh kéo chỉnh không vào bản in. Chỉ áp dụng cho bản Sự kiện.',
       downloadSize: 'Event 628.1 MB (v1.0.107)',
       changes: [
