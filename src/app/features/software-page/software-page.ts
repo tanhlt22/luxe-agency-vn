@@ -48,8 +48,8 @@ interface TechLimitation {
   recommendation: string;
 }
 
-const DEFAULT_SOFTWARE_VERSION = 'v1.0.121';
-const DEFAULT_RELEASE_DATE = '27/12/2026';
+const DEFAULT_SOFTWARE_VERSION = 'v1.0.122';
+const DEFAULT_RELEASE_DATE = '28/12/2026';
 
 type EditionKey = 'event' | 'booth' | 'booth-vintage' | 'trione';
 
@@ -70,7 +70,7 @@ interface EditionConfig {
 // Pica Photobox is shipped as Event + two Booth channels (Base=stable, Vintage=beta),
 // plus TriOne, a separate product (pica-trione) that uses Booth licence keys.
 // All cards pin their exact GitHub Release installer URLs so Base (v1.0.119) and
-// Vintage (v1.0.118) never swap links when sharing the pica-booth product code.
+// Vintage (v1.0.122) never swap links when sharing the pica-booth product code.
 const EDITION_CONFIGS: EditionConfig[] = [
   {
     key: 'event',
@@ -120,11 +120,12 @@ const EDITION_CONFIGS: EditionConfig[] = [
       'Giao diện Vintage tối ưu cảm ứng, thanh zoom gọn sắc nét',
       'Hỗ trợ máy ảnh Canon, Sony, Nikon, Fuji; gửi ảnh lên Drive tiếp tục khi rớt mạng',
     ],
-    defaultVersion: 'v1.0.118',
+    defaultVersion: 'v1.0.122',
+    publishedOn: '28/12/2026',
     skipApiLookup: true,
     fallback: {
       size: '688.7 MB',
-      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-booth-v1.0.118/PicaPhotobox-Booth-Setup-v1.0.118.exe',
+      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-booth-v1.0.122/PicaPhotobox-Booth-Setup-v1.0.122.exe',
     },
   },
   {
@@ -402,10 +403,26 @@ export class SoftwarePage implements OnInit {
 
   releaseUpdates: ReleaseUpdate[] = [
     {
-      version: 'v1.0.108 (Sự kiện)',
-      releaseDate: '27/12/2026',
+      version: 'v1.0.122 (Quán Vintage)',
+      releaseDate: '28/12/2026',
       isLatest: true,
       tagText: 'Bản mới nhất',
+      summary: 'Màn chào toàn màn hình, sửa lỗi tắt màu không lưu, hình máy ảnh mượt hơn lúc đếm giây, cho khách chụp lại trong số giây tự đặt. Chỉ áp dụng cho bản Quán Vintage.',
+      downloadSize: 'Booth Vintage 688.7 MB (v1.0.122)',
+      changes: [
+        { category: 'new', label: 'Màn chào', text: 'Hình máy ảnh phủ kín màn hình, chỉ có logo và nút START nhỏ. Có thể tự chọn ảnh nền trong Cài đặt.' },
+        { category: 'new', label: 'Giờ chụp lại', text: 'Cho khách chụp lại trong số giây bạn đặt, hoặc không giới hạn. Mặc định tắt, bật trong Cài đặt màn chỉnh sửa.' },
+        { category: 'fixed', label: 'Tắt và xóa màu', text: 'Màu đã tắt hoặc xóa không còn tự hiện lại.' },
+        { category: 'fixed', label: 'Máy ảnh Nikon', text: 'Đóng gói lại đủ các bản sửa lỗi chụp Nikon bị thiếu ở bản 1.0.118.' },
+        { category: 'improved', label: 'Lúc đếm giây', text: 'Hình máy ảnh mượt hơn.' },
+        { category: 'improved', label: 'Màn chỉnh sửa', text: 'Mở ra thấy cả khung, chạm ô nào mới phóng to ô đó. Ảnh để chọn to hơn, vuốt ngang để xem thêm.' },
+      ],
+    },
+    {
+      version: 'v1.0.108 (Sự kiện)',
+      releaseDate: '27/12/2026',
+      isLatest: false,
+      tagText: 'Bản Sự kiện',
       summary: 'Nút X khi chụp không còn lặp, hiện lại ảnh nhỏ các tấm đã chụp, vòng đếm ngược mới. Chỉ áp dụng cho bản Sự kiện.',
       downloadSize: 'Event 628.1 MB (v1.0.108)',
       changes: [
