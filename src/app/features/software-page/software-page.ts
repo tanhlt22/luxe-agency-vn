@@ -48,7 +48,7 @@ interface TechLimitation {
   recommendation: string;
 }
 
-const DEFAULT_SOFTWARE_VERSION = 'v1.0.123';
+const DEFAULT_SOFTWARE_VERSION = 'v1.0.124';
 const DEFAULT_RELEASE_DATE = '29/12/2026';
 
 type EditionKey = 'event' | 'booth' | 'booth-vintage' | 'trione';
@@ -140,12 +140,12 @@ const EDITION_CONFIGS: EditionConfig[] = [
       'Dùng mã bản quyền Phòng chụp, không cần mã mới',
       'Đang dùng TriOne cũ (1.0.117 / 1.0.120): cài bộ này, không bấm Cập nhật trên bản cũ',
     ],
-    defaultVersion: 'v1.0.121',
-    publishedOn: '27/12/2026',
+    defaultVersion: 'v1.0.124',
+    publishedOn: '29/12/2026',
     skipApiLookup: true,
     fallback: {
-      size: '628.0 MB',
-      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-trione-v1.0.121/PicaPhotobox-TriOne-Setup-v1.0.121.exe',
+      size: '627.9 MB',
+      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-trione-v1.0.124/PicaPhotobox-TriOne-Setup-v1.0.124.exe',
     },
   },
 ];
@@ -404,15 +404,15 @@ export class SoftwarePage implements OnInit {
 
   releaseUpdates: ReleaseUpdate[] = [
     {
-      version: 'v1.0.109 / v1.0.123',
+      version: 'v1.0.109 / v1.0.123 / v1.0.124',
       releaseDate: '29/12/2026',
       isLatest: true,
       tagText: 'Bản mới nhất',
-      summary: 'Sửa lỗi tắt màu không lưu và trả lại các bản sửa lỗi máy ảnh Nikon. Áp dụng cho Sự kiện (v1.0.109) và Quán Base (v1.0.123).',
-      downloadSize: 'Event 628.1 MB (v1.0.109) • Booth Base 687.9 MB (v1.0.123)',
+      summary: 'Sửa lỗi tắt màu không lưu và trả lại các bản sửa lỗi máy ảnh Nikon. Áp dụng cho Sự kiện (v1.0.109) và Quán Base (v1.0.123); TriOne (v1.0.124) nhận phần sửa màu.',
+      downloadSize: 'Event 628.1 MB (v1.0.109) • Booth Base 687.9 MB (v1.0.123) • TriOne 627.9 MB (v1.0.124)',
       changes: [
         { category: 'fixed', label: 'Tắt và xóa màu', text: 'Màu đã tắt hoặc xóa không còn tự hiện lại.' },
-        { category: 'fixed', label: 'Máy ảnh Nikon', text: 'Đóng gói lại đủ các bản sửa lỗi chụp Nikon bị thiếu ở bản trước.' },
+        { category: 'fixed', label: 'Máy ảnh Nikon (Sự kiện, Quán Base)', text: 'Đóng gói lại đủ các bản sửa lỗi chụp Nikon bị thiếu ở bản trước.' },
         { category: 'improved', label: 'Lúc đếm giây (Quán Base)', text: 'Hình máy ảnh đều hơn, bớt khựng.' },
       ],
     },
