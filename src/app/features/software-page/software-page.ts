@@ -48,8 +48,8 @@ interface TechLimitation {
   recommendation: string;
 }
 
-const DEFAULT_SOFTWARE_VERSION = 'v1.0.122';
-const DEFAULT_RELEASE_DATE = '28/12/2026';
+const DEFAULT_SOFTWARE_VERSION = 'v1.0.123';
+const DEFAULT_RELEASE_DATE = '29/12/2026';
 
 type EditionKey = 'event' | 'booth' | 'booth-vintage' | 'trione';
 
@@ -69,7 +69,7 @@ interface EditionConfig {
 
 // Pica Photobox is shipped as Event + two Booth channels (Base=stable, Vintage=beta),
 // plus TriOne, a separate product (pica-trione) that uses Booth licence keys.
-// All cards pin their exact GitHub Release installer URLs so Base (v1.0.119) and
+// All cards pin their exact GitHub Release installer URLs so Base (v1.0.123) and
 // Vintage (v1.0.122) never swap links when sharing the pica-booth product code.
 const EDITION_CONFIGS: EditionConfig[] = [
   {
@@ -83,12 +83,12 @@ const EDITION_CONFIGS: EditionConfig[] = [
       'Điều khiển từ xa bằng điện thoại, in ảnh tự động, QR Gallery',
       'AI làm đẹp, bộ lọc 3D LUT, ảnh thẻ (.NET 10)',
     ],
-    defaultVersion: 'v1.0.108',
-    publishedOn: '27/12/2026',
+    defaultVersion: 'v1.0.109',
+    publishedOn: '29/12/2026',
     skipApiLookup: true,
     fallback: {
       size: '628.1 MB',
-      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-event-v1.0.108/PicaPhotobox-Event-Setup-v1.0.108.exe',
+      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-event-v1.0.109/PicaPhotobox-Event-Setup-v1.0.109.exe',
     },
   },
   {
@@ -102,11 +102,12 @@ const EDITION_CONFIGS: EditionConfig[] = [
       'Chế độ Phòng chụp, Self-Booth, thanh toán QR / voucher',
       'Hỗ trợ máy ảnh Canon, Sony, Nikon, Fuji; gửi ảnh lên Drive tiếp tục khi rớt mạng',
     ],
-    defaultVersion: 'v1.0.119',
+    defaultVersion: 'v1.0.123',
+    publishedOn: '28/12/2026',
     skipApiLookup: true,
     fallback: {
-      size: '687.8 MB',
-      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-booth-v1.0.119/PicaPhotobox-Booth-Setup-v1.0.119.exe',
+      size: '687.9 MB',
+      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-booth-v1.0.123/PicaPhotobox-Booth-Setup-v1.0.123.exe',
     },
   },
   {
@@ -403,10 +404,23 @@ export class SoftwarePage implements OnInit {
 
   releaseUpdates: ReleaseUpdate[] = [
     {
-      version: 'v1.0.122 (Quán Vintage)',
-      releaseDate: '28/12/2026',
+      version: 'v1.0.109 / v1.0.123',
+      releaseDate: '29/12/2026',
       isLatest: true,
       tagText: 'Bản mới nhất',
+      summary: 'Sửa lỗi tắt màu không lưu và trả lại các bản sửa lỗi máy ảnh Nikon. Áp dụng cho Sự kiện (v1.0.109) và Quán Base (v1.0.123).',
+      downloadSize: 'Event 628.1 MB (v1.0.109) • Booth Base 687.9 MB (v1.0.123)',
+      changes: [
+        { category: 'fixed', label: 'Tắt và xóa màu', text: 'Màu đã tắt hoặc xóa không còn tự hiện lại.' },
+        { category: 'fixed', label: 'Máy ảnh Nikon', text: 'Đóng gói lại đủ các bản sửa lỗi chụp Nikon bị thiếu ở bản trước.' },
+        { category: 'improved', label: 'Lúc đếm giây (Quán Base)', text: 'Hình máy ảnh đều hơn, bớt khựng.' },
+      ],
+    },
+    {
+      version: 'v1.0.122 (Quán Vintage)',
+      releaseDate: '28/12/2026',
+      isLatest: false,
+      tagText: 'Bản Vintage',
       summary: 'Màn chào toàn màn hình, sửa lỗi tắt màu không lưu, hình máy ảnh mượt hơn lúc đếm giây, cho khách chụp lại trong số giây tự đặt. Chỉ áp dụng cho bản Quán Vintage.',
       downloadSize: 'Booth Vintage 688.7 MB (v1.0.122)',
       changes: [
