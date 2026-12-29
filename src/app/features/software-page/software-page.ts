@@ -83,12 +83,12 @@ const EDITION_CONFIGS: EditionConfig[] = [
       'Điều khiển từ xa bằng điện thoại, in ảnh tự động, QR Gallery',
       'AI làm đẹp, bộ lọc 3D LUT, ảnh thẻ (.NET 10)',
     ],
-    defaultVersion: 'v1.0.111',
+    defaultVersion: 'v1.0.112',
     publishedOn: '29/12/2026',
     skipApiLookup: true,
     fallback: {
-      size: '627.9 MB',
-      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-event-v1.0.111/PicaPhotobox-Event-Setup-v1.0.111.exe',
+      size: '628.0 MB',
+      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-event-v1.0.112/PicaPhotobox-Event-Setup-v1.0.112.exe',
     },
   },
   {
@@ -102,12 +102,12 @@ const EDITION_CONFIGS: EditionConfig[] = [
       'Chế độ Phòng chụp, Self-Booth, thanh toán QR / voucher',
       'Hỗ trợ máy ảnh Canon, Sony, Nikon, Fuji; gửi ảnh lên Drive tiếp tục khi rớt mạng',
     ],
-    defaultVersion: 'v1.0.123',
+    defaultVersion: 'v1.0.126',
     publishedOn: '28/12/2026',
     skipApiLookup: true,
     fallback: {
-      size: '687.9 MB',
-      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-booth-v1.0.123/PicaPhotobox-Booth-Setup-v1.0.123.exe',
+      size: '687.7 MB',
+      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-booth-v1.0.126/PicaPhotobox-Booth-Setup-v1.0.126.exe',
     },
   },
   {
@@ -121,12 +121,12 @@ const EDITION_CONFIGS: EditionConfig[] = [
       'Giao diện Vintage tối ưu cảm ứng, thanh zoom gọn sắc nét',
       'Hỗ trợ máy ảnh Canon, Sony, Nikon, Fuji; gửi ảnh lên Drive tiếp tục khi rớt mạng',
     ],
-    defaultVersion: 'v1.0.122',
+    defaultVersion: 'v1.0.125',
     publishedOn: '28/12/2026',
     skipApiLookup: true,
     fallback: {
-      size: '688.7 MB',
-      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-booth-v1.0.122/PicaPhotobox-Booth-Setup-v1.0.122.exe',
+      size: '688.6 MB',
+      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-booth-v1.0.125/PicaPhotobox-Booth-Setup-v1.0.125.exe',
     },
   },
   {
@@ -140,12 +140,12 @@ const EDITION_CONFIGS: EditionConfig[] = [
       'Dùng mã bản quyền Phòng chụp, không cần mã mới',
       'Đang dùng TriOne cũ (1.0.117 / 1.0.120): cài bộ này, không bấm Cập nhật trên bản cũ',
     ],
-    defaultVersion: 'v1.0.124',
+    defaultVersion: 'v1.0.127',
     publishedOn: '29/12/2026',
     skipApiLookup: true,
     fallback: {
       size: '627.9 MB',
-      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-trione-v1.0.124/PicaPhotobox-TriOne-Setup-v1.0.124.exe',
+      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-trione-v1.0.127/PicaPhotobox-TriOne-Setup-v1.0.127.exe',
     },
   },
 ];
@@ -404,10 +404,24 @@ export class SoftwarePage implements OnInit {
 
   releaseUpdates: ReleaseUpdate[] = [
     {
-      version: 'v1.0.111 (Sự kiện)',
+      version: 'v1.0.112 / v1.0.125 / v1.0.126 / v1.0.127',
       releaseDate: '29/12/2026',
       isLatest: true,
       tagText: 'Bản mới nhất',
+      summary: 'Chọn màu và chỉnh màu mượt hơn trên máy yếu. Áp dụng cho Sự kiện (v1.0.112), Quán Vintage (v1.0.125), Quán Base (v1.0.126) và TriOne (v1.0.127). Vintage có thêm nút chỉnh ánh sáng nhanh.',
+      downloadSize: 'Event 628.0 MB (v1.0.112) • Booth Vintage 688.6 MB (v1.0.125) • Booth Base 687.7 MB (v1.0.126) • TriOne 627.9 MB (v1.0.127)',
+      changes: [
+        { category: 'new', label: 'Chỉnh ánh sáng nhanh (Quán Vintage)', text: 'Nút mặt trời ở màn chờ mở bảng ISO, tốc độ, khẩu độ, cân bằng trắng. Bấm cộng trừ là thấy ngay trên hình máy ảnh.' },
+        { category: 'improved', label: 'Khách chọn màu', text: 'Ảnh xem trước nhẹ hơn và phần chạy nền đợi khách ngừng bấm. Ảnh in không đổi.' },
+        { category: 'fixed', label: 'Khay ảnh (Quán Vintage, Quán Base, TriOne)', text: 'Đổi màu không còn làm ảnh nhỏ chớp tắt.' },
+        { category: 'improved', label: 'Studio Chỉnh Màu', text: 'Ảnh đổi ngay trong lúc kéo thanh trượt.' },
+      ],
+    },
+    {
+      version: 'v1.0.111 (Sự kiện)',
+      releaseDate: '29/12/2026',
+      isLatest: false,
+      tagText: 'Bản Sự kiện',
       summary: 'Ảnh lưu nhẹ hơn, giữ nguyên kích thước. Chỉ áp dụng cho bản Sự kiện.',
       downloadSize: 'Event 627.9 MB (v1.0.111)',
       changes: [
