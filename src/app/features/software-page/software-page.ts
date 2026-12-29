@@ -83,12 +83,12 @@ const EDITION_CONFIGS: EditionConfig[] = [
       'Điều khiển từ xa bằng điện thoại, in ảnh tự động, QR Gallery',
       'AI làm đẹp, bộ lọc 3D LUT, ảnh thẻ (.NET 10)',
     ],
-    defaultVersion: 'v1.0.109',
+    defaultVersion: 'v1.0.110',
     publishedOn: '29/12/2026',
     skipApiLookup: true,
     fallback: {
-      size: '628.1 MB',
-      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-event-v1.0.109/PicaPhotobox-Event-Setup-v1.0.109.exe',
+      size: '627.9 MB',
+      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-event-v1.0.110/PicaPhotobox-Event-Setup-v1.0.110.exe',
     },
   },
   {
@@ -404,10 +404,22 @@ export class SoftwarePage implements OnInit {
 
   releaseUpdates: ReleaseUpdate[] = [
     {
-      version: 'v1.0.109 / v1.0.123 / v1.0.124',
+      version: 'v1.0.110 (Sự kiện)',
       releaseDate: '29/12/2026',
       isLatest: true,
       tagText: 'Bản mới nhất',
+      summary: 'Thêm màn chờ in 5 giây. Chỉ áp dụng cho bản Sự kiện.',
+      downloadSize: 'Event 627.9 MB (v1.0.110)',
+      changes: [
+        { category: 'new', label: 'Khách bấm in', text: 'Ở màn kết quả, bấm in sẽ hiện màn chờ 5 giây rồi tự quay lại.' },
+        { category: 'improved', label: 'Tự động in', text: 'Màn chờ in rút từ 7 giây xuống 5 giây.' },
+      ],
+    },
+    {
+      version: 'v1.0.109 / v1.0.123 / v1.0.124',
+      releaseDate: '29/12/2026',
+      isLatest: false,
+      tagText: 'Bản trước',
       summary: 'Sửa lỗi tắt màu không lưu và trả lại các bản sửa lỗi máy ảnh Nikon. Áp dụng cho Sự kiện (v1.0.109) và Quán Base (v1.0.123); TriOne (v1.0.124) nhận phần sửa màu.',
       downloadSize: 'Event 628.1 MB (v1.0.109) • Booth Base 687.9 MB (v1.0.123) • TriOne 627.9 MB (v1.0.124)',
       changes: [
