@@ -83,12 +83,12 @@ const EDITION_CONFIGS: EditionConfig[] = [
       'Điều khiển từ xa bằng điện thoại, in ảnh tự động, QR Gallery',
       'AI làm đẹp, bộ lọc 3D LUT, ảnh thẻ (.NET 10)',
     ],
-    defaultVersion: 'v1.0.110',
+    defaultVersion: 'v1.0.111',
     publishedOn: '29/12/2026',
     skipApiLookup: true,
     fallback: {
       size: '627.9 MB',
-      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-event-v1.0.110/PicaPhotobox-Event-Setup-v1.0.110.exe',
+      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-event-v1.0.111/PicaPhotobox-Event-Setup-v1.0.111.exe',
     },
   },
   {
@@ -404,10 +404,21 @@ export class SoftwarePage implements OnInit {
 
   releaseUpdates: ReleaseUpdate[] = [
     {
-      version: 'v1.0.110 (Sự kiện)',
+      version: 'v1.0.111 (Sự kiện)',
       releaseDate: '29/12/2026',
       isLatest: true,
       tagText: 'Bản mới nhất',
+      summary: 'Ảnh lưu nhẹ hơn, giữ nguyên kích thước. Chỉ áp dụng cho bản Sự kiện.',
+      downloadSize: 'Event 627.9 MB (v1.0.111)',
+      changes: [
+        { category: 'improved', label: 'Dung lượng ảnh', text: 'Ảnh ghép khung và ảnh đơn được nén thêm một ít để tải lên và tải về nhanh hơn.' },
+      ],
+    },
+    {
+      version: 'v1.0.110 (Sự kiện)',
+      releaseDate: '29/12/2026',
+      isLatest: false,
+      tagText: 'Bản Sự kiện',
       summary: 'Thêm màn chờ in 5 giây. Chỉ áp dụng cho bản Sự kiện.',
       downloadSize: 'Event 627.9 MB (v1.0.110)',
       changes: [
