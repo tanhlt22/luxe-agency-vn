@@ -83,12 +83,12 @@ const EDITION_CONFIGS: EditionConfig[] = [
       'Điều khiển từ xa bằng điện thoại, in ảnh tự động, QR Gallery',
       'AI làm đẹp, bộ lọc 3D LUT, ảnh thẻ (.NET 10)',
     ],
-    defaultVersion: 'v1.0.112',
+    defaultVersion: 'v1.0.113',
     publishedOn: '29/12/2026',
     skipApiLookup: true,
     fallback: {
-      size: '628.0 MB',
-      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-event-v1.0.112/PicaPhotobox-Event-Setup-v1.0.112.exe',
+      size: '627.9 MB',
+      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-event-v1.0.113/PicaPhotobox-Event-Setup-v1.0.113.exe',
     },
   },
   {
@@ -102,12 +102,12 @@ const EDITION_CONFIGS: EditionConfig[] = [
       'Chế độ Phòng chụp, Self-Booth, thanh toán QR / voucher',
       'Hỗ trợ máy ảnh Canon, Sony, Nikon, Fuji; gửi ảnh lên Drive tiếp tục khi rớt mạng',
     ],
-    defaultVersion: 'v1.0.126',
+    defaultVersion: 'v1.0.129',
     publishedOn: '28/12/2026',
     skipApiLookup: true,
     fallback: {
-      size: '687.7 MB',
-      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-booth-v1.0.126/PicaPhotobox-Booth-Setup-v1.0.126.exe',
+      size: '687.8 MB',
+      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-booth-v1.0.129/PicaPhotobox-Booth-Setup-v1.0.129.exe',
     },
   },
   {
@@ -121,12 +121,12 @@ const EDITION_CONFIGS: EditionConfig[] = [
       'Giao diện Vintage tối ưu cảm ứng, thanh zoom gọn sắc nét',
       'Hỗ trợ máy ảnh Canon, Sony, Nikon, Fuji; gửi ảnh lên Drive tiếp tục khi rớt mạng',
     ],
-    defaultVersion: 'v1.0.125',
+    defaultVersion: 'v1.0.128',
     publishedOn: '28/12/2026',
     skipApiLookup: true,
     fallback: {
-      size: '688.6 MB',
-      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-booth-v1.0.125/PicaPhotobox-Booth-Setup-v1.0.125.exe',
+      size: '688.7 MB',
+      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-booth-v1.0.128/PicaPhotobox-Booth-Setup-v1.0.128.exe',
     },
   },
   {
@@ -140,12 +140,12 @@ const EDITION_CONFIGS: EditionConfig[] = [
       'Dùng mã bản quyền Phòng chụp, không cần mã mới',
       'Đang dùng TriOne cũ (1.0.117 / 1.0.120): cài bộ này, không bấm Cập nhật trên bản cũ',
     ],
-    defaultVersion: 'v1.0.127',
+    defaultVersion: 'v1.0.130',
     publishedOn: '29/12/2026',
     skipApiLookup: true,
     fallback: {
       size: '627.9 MB',
-      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-trione-v1.0.127/PicaPhotobox-TriOne-Setup-v1.0.127.exe',
+      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-trione-v1.0.130/PicaPhotobox-TriOne-Setup-v1.0.130.exe',
     },
   },
 ];
@@ -404,10 +404,23 @@ export class SoftwarePage implements OnInit {
 
   releaseUpdates: ReleaseUpdate[] = [
     {
-      version: 'v1.0.112 / v1.0.125 / v1.0.126 / v1.0.127',
-      releaseDate: '29/12/2026',
+      version: 'v1.0.113 / v1.0.128 / v1.0.129 / v1.0.130',
+      releaseDate: '30/12/2026',
       isLatest: true,
       tagText: 'Bản mới nhất',
+      summary: 'Sửa lỗi thanh toán QR khi đơn hết hạn. Áp dụng cho Sự kiện (v1.0.113), Quán Vintage (v1.0.128), Quán Base (v1.0.129) và TriOne (v1.0.130).',
+      downloadSize: 'Event 627.9 MB (v1.0.113) • Booth Vintage 688.7 MB (v1.0.128) • Booth Base 687.8 MB (v1.0.129) • TriOne 627.9 MB (v1.0.130)',
+      changes: [
+        { category: 'fixed', label: 'Mã QR hết hạn (Quán Vintage, Quán Base, TriOne)', text: 'Hết giờ thì mã cũ được che đi, khách bấm Tạo mã mới. Trước đây mã cũ vẫn hiện nên khách có thể chuyển tiền mà máy không nhận.' },
+        { category: 'fixed', label: 'Chuyển tiền sát giờ', text: 'Máy kiểm tra thêm một lần trước khi hủy đơn.' },
+        { category: 'improved', label: 'Kết nối SePay', text: 'Hỏi SePay thưa hơn, và ghi lại lý do vào nhật ký khi SePay từ chối.' },
+      ],
+    },
+    {
+      version: 'v1.0.112 / v1.0.125 / v1.0.126 / v1.0.127',
+      releaseDate: '29/12/2026',
+      isLatest: false,
+      tagText: 'Bản trước',
       summary: 'Chọn màu và chỉnh màu mượt hơn trên máy yếu. Áp dụng cho Sự kiện (v1.0.112), Quán Vintage (v1.0.125), Quán Base (v1.0.126) và TriOne (v1.0.127). Vintage có thêm nút chỉnh ánh sáng nhanh.',
       downloadSize: 'Event 628.0 MB (v1.0.112) • Booth Vintage 688.6 MB (v1.0.125) • Booth Base 687.7 MB (v1.0.126) • TriOne 627.9 MB (v1.0.127)',
       changes: [
