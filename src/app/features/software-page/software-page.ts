@@ -83,12 +83,12 @@ const EDITION_CONFIGS: EditionConfig[] = [
       'Điều khiển từ xa bằng điện thoại, in ảnh tự động, QR Gallery',
       'AI làm đẹp, bộ lọc 3D LUT, ảnh thẻ (.NET 10)',
     ],
-    defaultVersion: 'v1.0.113',
+    defaultVersion: 'v1.0.114',
     publishedOn: '29/12/2026',
     skipApiLookup: true,
     fallback: {
       size: '627.9 MB',
-      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-event-v1.0.113/PicaPhotobox-Event-Setup-v1.0.113.exe',
+      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-event-v1.0.114/PicaPhotobox-Event-Setup-v1.0.114.exe',
     },
   },
   {
@@ -404,10 +404,22 @@ export class SoftwarePage implements OnInit {
 
   releaseUpdates: ReleaseUpdate[] = [
     {
-      version: 'v1.0.113 / v1.0.128 / v1.0.129 / v1.0.130',
-      releaseDate: '30/12/2026',
+      version: 'v1.0.114 (Sự kiện)',
+      releaseDate: '31/12/2026',
       isLatest: true,
       tagText: 'Bản mới nhất',
+      summary: 'Sửa lỗi đơ màn hình khi khách bấm X chụp lại ngay sau khi chụp. Chỉ áp dụng cho bản Sự kiện.',
+      downloadSize: 'Event 627.9 MB (v1.0.114)',
+      changes: [
+        { category: 'fixed', label: 'Chụp lại trong lúc chụp', text: 'Bấm X thì đếm lại ngay khi có hình máy ảnh. Máy ảnh chuẩn bị ở chế độ nền nên màn hình không bị đứng.' },
+        { category: 'improved', label: 'Khi phải chờ máy ảnh', text: 'Màn hình luôn có chữ báo, không còn để trống.' },
+      ],
+    },
+    {
+      version: 'v1.0.113 / v1.0.128 / v1.0.129 / v1.0.130',
+      releaseDate: '30/12/2026',
+      isLatest: false,
+      tagText: 'Bản trước',
       summary: 'Sửa lỗi thanh toán QR khi đơn hết hạn. Áp dụng cho Sự kiện (v1.0.113), Quán Vintage (v1.0.128), Quán Base (v1.0.129) và TriOne (v1.0.130).',
       downloadSize: 'Event 627.9 MB (v1.0.113) • Booth Vintage 688.7 MB (v1.0.128) • Booth Base 687.8 MB (v1.0.129) • TriOne 627.9 MB (v1.0.130)',
       changes: [
