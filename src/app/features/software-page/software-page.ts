@@ -84,7 +84,7 @@ const EDITION_CONFIGS: EditionConfig[] = [
       'AI làm đẹp, bộ lọc 3D LUT, ảnh thẻ (.NET 10)',
     ],
     defaultVersion: 'v1.0.114',
-    publishedOn: '29/12/2026',
+    publishedOn: '31/12/2026',
     skipApiLookup: true,
     fallback: {
       size: '627.9 MB',
