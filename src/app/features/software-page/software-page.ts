@@ -49,7 +49,7 @@ interface TechLimitation {
 }
 
 const DEFAULT_SOFTWARE_VERSION = 'v1.0.124';
-const DEFAULT_RELEASE_DATE = '29/12/2026';
+const DEFAULT_RELEASE_DATE = '02/01/2027';
 
 type EditionKey = 'event' | 'booth' | 'booth-vintage' | 'trione';
 
