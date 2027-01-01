@@ -23,8 +23,8 @@ export default async function handler(req, res) {
   // 1. PUBLIC AUTH: LOGIN
   if (action === 'login' && req.method === 'POST') {
     const pin = String(req.body?.pin || req.body?.password || '').trim();
-    // Chấp nhận admin secret hoặc mã PIN nhân viên quầy 888888
-    const isValid = pin === ADMIN_API_SECRET || pin === '888888' || pin === 'theanh2002';
+    // Chỉ chấp nhận mật khẩu cài trong biến môi trường (xem _worker-client.js)
+    const isValid = pin !== '' && pin === ADMIN_API_SECRET;
     if (!isValid) {
       res.status(401).json({ ok: false, error: 'Mã PIN hoặc mật khẩu quầy không chính xác.' });
       return;
