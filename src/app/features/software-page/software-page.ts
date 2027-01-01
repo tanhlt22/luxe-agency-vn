@@ -83,12 +83,12 @@ const EDITION_CONFIGS: EditionConfig[] = [
       'Điều khiển từ xa bằng điện thoại, in ảnh tự động, QR Gallery',
       'AI làm đẹp, bộ lọc 3D LUT, ảnh thẻ (.NET 10)',
     ],
-    defaultVersion: 'v1.0.115',
-    publishedOn: '01/01/2027',
+    defaultVersion: 'v1.0.116',
+    publishedOn: '02/01/2027',
     skipApiLookup: true,
     fallback: {
-      size: '627.9 MB',
-      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-event-v1.0.115/PicaPhotobox-Event-Setup-v1.0.115.exe',
+      size: '628.0 MB',
+      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-event-v1.0.116/PicaPhotobox-Event-Setup-v1.0.116.exe',
     },
   },
   {
@@ -102,12 +102,12 @@ const EDITION_CONFIGS: EditionConfig[] = [
       'Chế độ Phòng chụp, Self-Booth, thanh toán QR / voucher',
       'Hỗ trợ máy ảnh Canon, Sony, Nikon, Fuji; gửi ảnh lên Drive tiếp tục khi rớt mạng',
     ],
-    defaultVersion: 'v1.0.129',
-    publishedOn: '28/12/2026',
+    defaultVersion: 'v1.0.132',
+    publishedOn: '02/01/2027',
     skipApiLookup: true,
     fallback: {
-      size: '687.8 MB',
-      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-booth-v1.0.129/PicaPhotobox-Booth-Setup-v1.0.129.exe',
+      size: '687.9 MB',
+      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-booth-v1.0.132/PicaPhotobox-Booth-Setup-v1.0.132.exe',
     },
   },
   {
@@ -121,12 +121,12 @@ const EDITION_CONFIGS: EditionConfig[] = [
       'Giao diện Vintage tối ưu cảm ứng, thanh zoom gọn sắc nét',
       'Hỗ trợ máy ảnh Canon, Sony, Nikon, Fuji; gửi ảnh lên Drive tiếp tục khi rớt mạng',
     ],
-    defaultVersion: 'v1.0.128',
-    publishedOn: '28/12/2026',
+    defaultVersion: 'v1.0.131',
+    publishedOn: '02/01/2027',
     skipApiLookup: true,
     fallback: {
-      size: '688.7 MB',
-      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-booth-v1.0.128/PicaPhotobox-Booth-Setup-v1.0.128.exe',
+      size: '688.6 MB',
+      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-booth-v1.0.131/PicaPhotobox-Booth-Setup-v1.0.131.exe',
     },
   },
   {
@@ -140,12 +140,12 @@ const EDITION_CONFIGS: EditionConfig[] = [
       'Dùng mã bản quyền Phòng chụp, không cần mã mới',
       'Đang dùng TriOne cũ (1.0.117 / 1.0.120): cài bộ này, không bấm Cập nhật trên bản cũ',
     ],
-    defaultVersion: 'v1.0.130',
-    publishedOn: '29/12/2026',
+    defaultVersion: 'v1.0.133',
+    publishedOn: '02/01/2027',
     skipApiLookup: true,
     fallback: {
       size: '627.9 MB',
-      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-trione-v1.0.130/PicaPhotobox-TriOne-Setup-v1.0.130.exe',
+      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-trione-v1.0.133/PicaPhotobox-TriOne-Setup-v1.0.133.exe',
     },
   },
 ];
@@ -404,10 +404,23 @@ export class SoftwarePage implements OnInit {
 
   releaseUpdates: ReleaseUpdate[] = [
     {
-      version: 'v1.0.115 (Sự kiện)',
-      releaseDate: '01/01/2027',
+      version: 'v1.0.116 / v1.0.131 / v1.0.132 / v1.0.133',
+      releaseDate: '02/01/2027',
       isLatest: true,
       tagText: 'Bản mới nhất',
+      summary: 'Sửa lỗi máy Canon không chụp được khi thư mục lưu ảnh có dấu tiếng Việt. Áp dụng cho Sự kiện (v1.0.116), Quán Vintage (v1.0.131), Quán Base (v1.0.132) và TriOne (v1.0.133).',
+      downloadSize: 'Event 628.0 MB (v1.0.116) • Booth Vintage 688.6 MB (v1.0.131) • Booth Base 687.9 MB (v1.0.132) • TriOne 627.9 MB (v1.0.133)',
+      changes: [
+        { category: 'fixed', label: 'Máy Canon báo lỗi 0xA3', text: 'Chụp được khi ảnh lưu trong thư mục có dấu, ví dụ thư mục Hình ảnh của Windows tiếng Việt.' },
+        { category: 'fixed', label: 'Làm nét và chỉnh màu khi in', text: 'Không còn bị bỏ qua khi ảnh nằm trong thư mục có dấu.' },
+        { category: 'improved', label: 'Khi không lưu được ảnh', text: 'Màn hình ghi rõ thư mục nào không ghi được và cách xử lý.' },
+      ],
+    },
+    {
+      version: 'v1.0.115 (Sự kiện)',
+      releaseDate: '01/01/2027',
+      isLatest: false,
+      tagText: 'Bản Sự kiện',
       summary: 'Màn chờ in hiện đúng thứ tự: chỉnh sửa xong, chờ in, rồi tới màn kết thúc. Chỉ áp dụng cho bản Sự kiện.',
       downloadSize: 'Event 627.9 MB (v1.0.115)',
       changes: [
