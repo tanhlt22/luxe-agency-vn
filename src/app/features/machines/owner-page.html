@@ -23,7 +23,6 @@
           <p class="text-sm text-[#6b5a5d]">{{ phone() }}</p>
         </div>
         <div class="flex flex-wrap gap-x-5 text-sm font-semibold text-[#814C53]">
-          <button type="button" (click)="refresh()" [disabled]="loading()" class="py-2 cursor-pointer hover:underline disabled:opacity-60">{{ loading() ? 'Đang tải...' : 'Làm mới' }}</button>
           <button type="button" (click)="togglePasswordForm(!changingPassword())" class="py-2 cursor-pointer hover:underline">Đổi mật khẩu</button>
           <button type="button" (click)="logout()" class="py-2 cursor-pointer hover:underline">Đăng xuất</button>
         </div>
@@ -64,8 +63,11 @@
       @if (selected(); as m) {
         <section class="bg-white rounded-2xl border border-[#B76E79]/20 px-4 md:px-6 py-4">
           <h2 class="text-lg font-semibold text-[#2D2D2D]">{{ m.name }}</h2>
-          <p class="mb-2 text-sm text-[#6b5a5d]">Bản {{ editionName(m.edition) }}, {{ m.liveStatus === 'OFFLINE' ? 'đang tắt' : 'đang hoạt động' }}, cập nhật {{ formatTime(m.lastHeartbeatAt) }}</p>
-          @if (events(); as list) { <app-machine-events [events]="list" [loadSessions]="loadSessions" /> }
+          <p class="mb-2 text-sm text-[#6b5a5d]">
+            @if (m.liveStatus === 'OFFLINE') { Máy đang tắt }
+            @else { <span class="font-semibold text-emerald-700">Máy đang hoạt động</span> }
+          </p>
+          @if (events(); as list) { <app-machine-events [events]="list" [loadSessions]="loadSessions" [deleteSessions]="deletePhotos" /> }
           @else if (loading()) { <p class="py-3 text-sm text-[#6b5a5d]">Đang tải sự kiện...</p> }
         </section>
       } @else if (!loading() && !error()) {

@@ -101,6 +101,32 @@ export async function machineApi<T>(path: string, secret: string, body?: unknown
   return data as T;
 }
 
+export interface DeleteResult {
+  deleted: string[];
+  failed: string[];
+  /** Set when the run stopped early. */
+  error?: string;
+}
+
+/** Deletes in small batches so a long selection shows progress and no request times out. */
+export async function deleteSessions(path: string, secret: string, ids: string[], onProgress: (done: number) => void): Promise<DeleteResult> {
+  const result: DeleteResult = { deleted: [], failed: [] };
+  for (let i = 0; i < ids.length; i += 5) {
+    const batch = ids.slice(i, i + 5);
+    try {
+      const data = await machineApi<DeleteResult>(path, secret, { sessionIds: batch });
+      result.deleted.push(...data.deleted);
+      result.failed.push(...data.failed);
+    } catch (e) {
+      result.failed.push(...ids.slice(i));
+      result.error = errorText(e);
+      break;
+    }
+    onProgress(i + batch.length);
+  }
+  return result;
+}
+
 export function photoUrl(session: MachineSession): string | null {
   const url = session.photo?.thumbnailUrl;
   return url ? (url.startsWith('/') ? API_BASE + url : url) : null;

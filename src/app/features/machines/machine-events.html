@@ -1,53 +1,75 @@
 @if (events().length === 0) {
-  <p class="py-6 text-sm text-[#6b5a5d]">Máy này chưa gửi sự kiện nào về.</p>
+  <p class="py-6 text-sm text-[#6b5a5d]">Máy này chưa có sự kiện nào.</p>
 }
 <ul class="divide-y divide-[#B76E79]/15">
-  @for (e of events(); track e.id) {
-    <li class="py-3">
-      <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+  @for (e of visible(); track e.id) {
+    <li class="py-2">
+      <div class="flex items-center gap-3">
         <button type="button" (click)="toggle(e.id)" [attr.aria-expanded]="openId() === e.id"
-                class="flex-1 min-w-[180px] text-left cursor-pointer rounded-lg focus-visible:outline-2 focus-visible:outline-[#814C53]">
-          <span class="block font-semibold text-[#2D2D2D]">{{ e.name }}</span>
-          <span class="block text-sm text-[#6b5a5d]">
-            {{ e.sessionCount }} phiên chụp, gần nhất: {{ formatTime(e.lastSessionAt) }}
+                class="flex-1 min-w-0 py-2 flex items-center gap-3 text-left cursor-pointer rounded-lg focus-visible:outline-2 focus-visible:outline-[#814C53]">
+          <span aria-hidden="true" class="text-[#814C53] transition-transform" [class.rotate-90]="openId() === e.id">›</span>
+          <span class="min-w-0">
+            <span class="block font-semibold text-[#2D2D2D] break-words">{{ e.name }}</span>
+            <span class="block text-sm text-[#6b5a5d]">{{ e.sessionCount }} lượt chụp · {{ formatTime(e.lastSessionAt ?? e.createdAt) }}</span>
           </span>
         </button>
-        <div class="flex gap-2 text-sm">
-          <button type="button" (click)="toggle(e.id)" class="px-3 py-2 rounded-lg bg-[#814C53] text-white cursor-pointer hover:bg-[#6d3f46]">
-            {{ openId() === e.id ? 'Thu lại' : 'Xem ảnh' }}
-          </button>
-          <button type="button" (click)="copy(e.url)" class="px-3 py-2 rounded-lg border border-[#B76E79]/40 text-[#814C53] cursor-pointer hover:bg-[#B76E79]/10">
-            {{ copied() === e.url ? 'Đã chép' : 'Chép link' }}
-          </button>
-          <a [href]="e.url" target="_blank" rel="noopener" class="px-3 py-2 rounded-lg border border-[#B76E79]/40 text-[#814C53] hover:bg-[#B76E79]/10">Mở trang</a>
-        </div>
+        <button type="button" (click)="copy(e.url)" class="shrink-0 px-3 py-2 rounded-lg border border-[#B76E79]/40 text-sm text-[#814C53] cursor-pointer hover:bg-[#B76E79]/10">
+          {{ copied() === e.url ? 'Đã chép' : 'Chép link' }}
+        </button>
       </div>
 
       @if (openId() === e.id) {
-        <div class="mt-4" aria-live="polite">
+        <div class="mt-2 pb-3">
+          <div class="mb-3 flex flex-wrap items-center gap-x-5 text-sm font-semibold text-[#814C53]">
+            <a [href]="e.url" target="_blank" rel="noopener" class="py-2 hover:underline">Mở trang khách xem</a>
+            @if (!loading() && sessions().length) {
+              <button type="button" (click)="toggleSelecting()" [disabled]="!!deleting()" class="py-2 cursor-pointer hover:underline disabled:opacity-60">
+                {{ selecting() ? 'Thôi chọn' : 'Chọn để xoá' }}
+              </button>
+            }
+            @if (selecting()) {
+              <button type="button" (click)="pickAll()" [disabled]="!!deleting()" class="py-2 cursor-pointer hover:underline disabled:opacity-60">
+                {{ selected().size === sessions().length ? 'Bỏ chọn hết' : 'Chọn tất cả ' + sessions().length + ' lượt' }}
+              </button>
+            }
+          </div>
+
+          <div aria-live="polite">
+            @if (result()) { <p class="mb-3 p-3 rounded-lg bg-[#FBF7F6] text-sm text-[#2D2D2D]">{{ result() }}</p> }
+          </div>
+
           @if (loading()) {
             <p class="text-sm text-[#6b5a5d]">Đang tải ảnh...</p>
           } @else if (error()) {
             <p class="text-sm text-red-700">{{ error() }}</p>
           } @else if (sessions().length === 0) {
-            <p class="text-sm text-[#6b5a5d]">Sự kiện này chưa có phiên chụp nào.</p>
+            <p class="text-sm text-[#6b5a5d]">Chưa có ảnh nào.</p>
           } @else {
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
               @for (s of sessions().slice(0, shown()); track s.id) {
                 <div>
-                  <a [href]="s.url" target="_blank" rel="noopener"
-                     class="flex items-center justify-center aspect-[2/3] rounded-lg overflow-hidden bg-[#F4ECEC] text-center text-xs text-[#6b5a5d]">
+                  <a [href]="s.url" target="_blank" rel="noopener" (click)="tapTile($event, s.id)"
+                     [attr.role]="selecting() ? 'checkbox' : null" [attr.aria-checked]="selecting() ? selected().has(s.id) : null"
+                     (keydown.space)="tapTile($event, s.id)"
+                     class="relative flex items-center justify-center aspect-[2/3] rounded-lg overflow-hidden bg-[#F4ECEC] text-center text-xs text-[#6b5a5d]"
+                     [class.ring-4]="selected().has(s.id)" [class.ring-[#814C53]]="selected().has(s.id)">
                     @if (photoUrl(s); as url) {
                       @if (!brokenPhotos().has(s.id)) {
                         <img [src]="url" loading="lazy" (error)="photoFailed(s.id)" [alt]="'Ảnh chụp lúc ' + formatTime(s.createdAt)" class="w-full h-full object-contain" />
-                      } @else { <span class="p-3">Không tải được ảnh, bấm để mở trang ảnh</span> }
-                    } @else { <span class="p-3">Chưa có ảnh in, bấm để mở trang ảnh</span> }
+                      } @else { <span class="p-3">Không tải được ảnh</span> }
+                    } @else { <span class="p-3">Chưa có ảnh in</span> }
+                    @if (selecting()) {
+                      <span aria-hidden="true" class="absolute top-2 left-2 w-7 h-7 rounded-md border-2 border-[#814C53] flex items-center justify-center text-base font-bold"
+                            [class]="selected().has(s.id) ? 'bg-[#814C53] text-white' : 'bg-white/90 text-transparent'">✓</span>
+                    }
                   </a>
-                  <div class="mt-1.5 flex items-center justify-between gap-2 text-xs text-[#6b5a5d]">
-                    <span>{{ formatTime(s.createdAt) }}</span>
-                    <button type="button" (click)="copy(s.url)" class="py-1.5 font-semibold text-[#814C53] underline cursor-pointer">
-                      {{ copied() === s.url ? 'Đã chép' : 'Chép link' }}
-                    </button>
+                  <div class="mt-1 flex items-center justify-between gap-2 text-xs text-[#6b5a5d]">
+                    <span class="min-w-0">{{ formatTime(s.createdAt) }}</span>
+                    @if (!selecting()) {
+                      <button type="button" (click)="copy(s.url)" class="shrink-0 whitespace-nowrap py-1.5 font-semibold text-[#814C53] underline cursor-pointer">
+                        {{ copied() === s.url ? 'Đã chép' : 'Chép link' }}
+                      </button>
+                    }
                   </div>
                 </div>
               }
@@ -57,9 +79,20 @@
                 Xem thêm (còn {{ sessions().length - shown() }})
               </button>
             }
+            @if (selecting()) {
+              <div class="sticky bottom-3 mt-4 flex items-center justify-between gap-3 p-3 rounded-xl bg-white border border-[#B76E79]/40 shadow-lg">
+                <span aria-live="polite" class="text-sm font-semibold text-[#2D2D2D]">{{ deleting() || 'Đã chọn ' + selected().size }}</span>
+                <button type="button" (click)="remove()" [disabled]="!selected().size || !!deleting()" class="px-5 py-2.5 rounded-lg bg-red-700 text-sm font-semibold text-white cursor-pointer hover:bg-red-800 disabled:opacity-40 disabled:cursor-default">Xoá ảnh đã chọn</button>
+              </div>
+            }
           }
         </div>
       }
     </li>
   }
 </ul>
+@if (emptyCount()) {
+  <button type="button" (click)="showEmpty.set(!showEmpty())" class="py-2 text-sm text-[#6b5a5d] cursor-pointer hover:underline">
+    {{ showEmpty() ? 'Ẩn sự kiện chưa có ảnh' : 'Hiện ' + emptyCount() + ' sự kiện chưa có ảnh' }}
+  </button>
+}

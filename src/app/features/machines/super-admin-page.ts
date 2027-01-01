@@ -3,7 +3,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MachineEvents } from './machine-events';
 import {
-  ApiError, EDITIONS, FleetMachine, MachineEvent, MachineOwner, MachineSession, Store, editionName, errorText, formatTime, machineApi
+  ApiError, EDITIONS, FleetMachine, MachineEvent, MachineOwner, MachineSession, Store, deleteSessions, editionName, errorText, formatTime, machineApi
 } from './machine-api';
 
 const SECRET_KEY = 'pica_super_admin';
@@ -26,6 +26,7 @@ export class SuperAdminPage {
   edition = signal('');
   openId = signal('');
   events = signal<MachineEvent[] | null>(null);
+  settingsOpen = signal(false);
 
   /** Form of the open machine. */
   name = '';
@@ -46,6 +47,8 @@ export class SuperAdminPage {
   revoked = computed(() => this.inTab().filter(m => m.status === 'REVOKED'));
 
   readonly formatTime = formatTime;
+  readonly deletePhotos = (ids: string[], onProgress: (done: number) => void) =>
+    deleteSessions(`/v1/super/machines/${encodeURIComponent(this.openId())}/sessions/delete`, this.secret(), ids, onProgress);
   readonly loadSessions = async (eventId: string): Promise<MachineSession[]> =>
     (await machineApi<{ sessions: MachineSession[] }>(
       `/v1/super/machines/${encodeURIComponent(this.openId())}/events/${encodeURIComponent(eventId)}/sessions`, this.secret())).sessions;
@@ -92,6 +95,7 @@ export class SuperAdminPage {
   showTab(key: string) {
     this.edition.set(key);
     this.openId.set('');
+    this.notice.set('');
   }
 
   storeName(id: string | null): string {
@@ -103,11 +107,13 @@ export class SuperAdminPage {
   }
 
   async toggle(m: FleetMachine) {
+    this.notice.set('');
     if (this.openId() === m.id) {
       this.openId.set('');
       return;
     }
     this.openId.set(m.id);
+    this.settingsOpen.set(false);
     this.name = this.title(m);
     this.phone = m.owner?.phone ?? '';
     this.storeId = m.storeId ?? this.stores()[0].id;
@@ -128,6 +134,7 @@ export class SuperAdminPage {
     this.openId.set('');
     const approved = this.approved().find(x => x.id === m.id);
     if (approved) this.toggle(approved);
+    this.settingsOpen.set(!!done.owner);
     this.notice.set(done.owner ? 'Đã xác minh. ' + this.ownerNotice(done.owner) : 'Đã xác minh.');
   }
 

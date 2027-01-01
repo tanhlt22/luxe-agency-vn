@@ -1,7 +1,7 @@
 import { Component, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MachineEvents } from './machine-events';
-import { ApiError, MachineEvent, MachineSession, OwnedMachine, editionName, errorText, formatTime, machineApi } from './machine-api';
+import { ApiError, MachineEvent, MachineSession, OwnedMachine, deleteSessions, errorText, formatTime, machineApi } from './machine-api';
 
 const TOKEN_KEY = 'pica_owner_session';
 
@@ -31,7 +31,8 @@ export class OwnerPage {
   selected = computed(() => this.machines().find(m => m.id === this.selectedId()) ?? null);
 
   readonly formatTime = formatTime;
-  readonly editionName = editionName;
+  readonly deletePhotos = (ids: string[], onProgress: (done: number) => void) =>
+    deleteSessions(`/v1/owner/machines/${this.selectedId()}/sessions/delete`, this.token(), ids, onProgress);
   readonly loadSessions = async (eventId: string): Promise<MachineSession[]> =>
     (await machineApi<{ sessions: MachineSession[] }>(
       `/v1/owner/machines/${this.selectedId()}/events/${encodeURIComponent(eventId)}/sessions`, this.token())).sessions;
@@ -51,10 +52,6 @@ export class OwnerPage {
       this.passwordInput = '';
       await this.loadMachines();
     });
-  }
-
-  refresh() {
-    return this.run(() => this.loadMachines());
   }
 
   select(id: string) {
