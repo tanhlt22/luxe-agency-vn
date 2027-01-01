@@ -83,12 +83,12 @@ const EDITION_CONFIGS: EditionConfig[] = [
       'Điều khiển từ xa bằng điện thoại, in ảnh tự động, QR Gallery',
       'AI làm đẹp, bộ lọc 3D LUT, ảnh thẻ (.NET 10)',
     ],
-    defaultVersion: 'v1.0.114',
-    publishedOn: '31/12/2026',
+    defaultVersion: 'v1.0.115',
+    publishedOn: '01/01/2027',
     skipApiLookup: true,
     fallback: {
       size: '627.9 MB',
-      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-event-v1.0.114/PicaPhotobox-Event-Setup-v1.0.114.exe',
+      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-event-v1.0.115/PicaPhotobox-Event-Setup-v1.0.115.exe',
     },
   },
   {
@@ -404,10 +404,22 @@ export class SoftwarePage implements OnInit {
 
   releaseUpdates: ReleaseUpdate[] = [
     {
-      version: 'v1.0.114 (Sự kiện)',
-      releaseDate: '31/12/2026',
+      version: 'v1.0.115 (Sự kiện)',
+      releaseDate: '01/01/2027',
       isLatest: true,
       tagText: 'Bản mới nhất',
+      summary: 'Màn chờ in hiện đúng thứ tự: chỉnh sửa xong, chờ in, rồi tới màn kết thúc. Chỉ áp dụng cho bản Sự kiện.',
+      downloadSize: 'Event 627.9 MB (v1.0.115)',
+      changes: [
+        { category: 'fixed', label: 'Màn chờ in', text: 'Chỉ hiện một lần sau khi chỉnh sửa. Bấm In ở màn kết thúc không còn nhảy màn.' },
+        { category: 'improved', label: 'Khi tắt Tự động in', text: 'Màn chờ vẫn hiện và ghi Đang chuẩn bị ảnh. Sự kiện tắt chức năng in thì bỏ qua màn này.' },
+      ],
+    },
+    {
+      version: 'v1.0.114 (Sự kiện)',
+      releaseDate: '31/12/2026',
+      isLatest: false,
+      tagText: 'Bản Sự kiện',
       summary: 'Sửa lỗi đơ màn hình khi khách bấm X chụp lại ngay sau khi chụp. Chỉ áp dụng cho bản Sự kiện.',
       downloadSize: 'Event 627.9 MB (v1.0.114)',
       changes: [
