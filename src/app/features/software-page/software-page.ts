@@ -83,12 +83,12 @@ const EDITION_CONFIGS: EditionConfig[] = [
       'Điều khiển từ xa bằng điện thoại, in ảnh tự động, QR Gallery',
       'AI làm đẹp, bộ lọc 3D LUT, ảnh thẻ (.NET 10)',
     ],
-    defaultVersion: 'v1.0.116',
+    defaultVersion: 'v1.0.117',
     publishedOn: '02/01/2027',
     skipApiLookup: true,
     fallback: {
       size: '628.0 MB',
-      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-event-v1.0.116/PicaPhotobox-Event-Setup-v1.0.116.exe',
+      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-event-v1.0.117/PicaPhotobox-Event-Setup-v1.0.117.exe',
     },
   },
   {
@@ -102,12 +102,12 @@ const EDITION_CONFIGS: EditionConfig[] = [
       'Chế độ Phòng chụp, Self-Booth, thanh toán QR / voucher',
       'Hỗ trợ máy ảnh Canon, Sony, Nikon, Fuji; gửi ảnh lên Drive tiếp tục khi rớt mạng',
     ],
-    defaultVersion: 'v1.0.132',
+    defaultVersion: 'v1.0.135',
     publishedOn: '02/01/2027',
     skipApiLookup: true,
     fallback: {
       size: '687.9 MB',
-      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-booth-v1.0.132/PicaPhotobox-Booth-Setup-v1.0.132.exe',
+      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-booth-v1.0.135/PicaPhotobox-Booth-Setup-v1.0.135.exe',
     },
   },
   {
@@ -121,12 +121,12 @@ const EDITION_CONFIGS: EditionConfig[] = [
       'Giao diện Vintage tối ưu cảm ứng, thanh zoom gọn sắc nét',
       'Hỗ trợ máy ảnh Canon, Sony, Nikon, Fuji; gửi ảnh lên Drive tiếp tục khi rớt mạng',
     ],
-    defaultVersion: 'v1.0.131',
+    defaultVersion: 'v1.0.134',
     publishedOn: '02/01/2027',
     skipApiLookup: true,
     fallback: {
-      size: '688.6 MB',
-      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-booth-v1.0.131/PicaPhotobox-Booth-Setup-v1.0.131.exe',
+      size: '688.7 MB',
+      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-booth-v1.0.134/PicaPhotobox-Booth-Setup-v1.0.134.exe',
     },
   },
   {
@@ -140,12 +140,12 @@ const EDITION_CONFIGS: EditionConfig[] = [
       'Dùng mã bản quyền Phòng chụp, không cần mã mới',
       'Đang dùng TriOne cũ (1.0.117 / 1.0.120): cài bộ này, không bấm Cập nhật trên bản cũ',
     ],
-    defaultVersion: 'v1.0.133',
+    defaultVersion: 'v1.0.136',
     publishedOn: '02/01/2027',
     skipApiLookup: true,
     fallback: {
       size: '627.9 MB',
-      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-trione-v1.0.133/PicaPhotobox-TriOne-Setup-v1.0.133.exe',
+      url: 'https://github.com/tanhlt22/pica-photobox-releases/releases/download/pica-trione-v1.0.136/PicaPhotobox-TriOne-Setup-v1.0.136.exe',
     },
   },
 ];
@@ -404,10 +404,23 @@ export class SoftwarePage implements OnInit {
 
   releaseUpdates: ReleaseUpdate[] = [
     {
-      version: 'v1.0.116 / v1.0.131 / v1.0.132 / v1.0.133',
+      version: 'v1.0.117 / v1.0.134 / v1.0.135 / v1.0.136',
       releaseDate: '02/01/2027',
       isLatest: true,
       tagText: 'Bản mới nhất',
+      summary: 'Zoom ảnh giống nhau trên màn hình và bản in, màn kết thúc hiện ảnh thành phẩm. Áp dụng cho Sự kiện (v1.0.117), Quán Vintage (v1.0.134), Quán Base (v1.0.135) và TriOne (v1.0.136).',
+      downloadSize: 'Event 628.0 MB (v1.0.117) • Booth Vintage 688.7 MB (v1.0.134) • Booth Base 687.9 MB (v1.0.135) • TriOne 627.9 MB (v1.0.136)',
+      changes: [
+        { category: 'fixed', label: 'Zoom ảnh trên strip 2 cột', text: 'Zoom ảnh nào chỉ đổi ảnh đó, hai cột giống nhau, bản in khớp với màn hình.' },
+        { category: 'improved', label: 'Màn kết thúc (Sự kiện, Quán Vintage)', text: 'Hiện ảnh thành phẩm trước rồi mới chạy video hậu trường.' },
+        { category: 'fixed', label: 'An toàn mạng nội bộ', text: 'Thiết bị khác cùng mạng chỉ dùng được trang điều khiển khi có mã PIN.' },
+      ],
+    },
+    {
+      version: 'v1.0.116 / v1.0.131 / v1.0.132 / v1.0.133',
+      releaseDate: '02/01/2027',
+      isLatest: false,
+      tagText: 'Cả 4 bản',
       summary: 'Sửa lỗi máy Canon không chụp được khi thư mục lưu ảnh có dấu tiếng Việt. Áp dụng cho Sự kiện (v1.0.116), Quán Vintage (v1.0.131), Quán Base (v1.0.132) và TriOne (v1.0.133).',
       downloadSize: 'Event 628.0 MB (v1.0.116) • Booth Vintage 688.6 MB (v1.0.131) • Booth Base 687.9 MB (v1.0.132) • TriOne 627.9 MB (v1.0.133)',
       changes: [
